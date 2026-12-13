@@ -52,7 +52,7 @@ const SimplePricing: React.FC<SimplePricingProps> = ({ content }) => {
                     </div>
                 </div>
 
-                <p className="text-lg text-slate-300 leading-relaxed mb-8">Tu primer uso: accede al programa, responde el cuestionario y conoce tu rutina. Después puedes explorar la guía y los contenidos de alimentación, descanso y movimiento.</p>
+                <p className="text-lg text-slate-300 leading-relaxed mb-8">Tu primer uso: responde el cuestionario y consulta tu rutina. Después, elige una receta del Banco y revisa qué necesitas para prepararla. Empieza por esa comida y una actividad del día; los demás materiales quedan para consultar a tu ritmo.</p>
 
                 <p className="text-slate-400 text-sm md:text-base font-medium tracking-wide uppercase">
                     {content.details}

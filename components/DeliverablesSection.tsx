@@ -16,7 +16,7 @@ const DeliverablesSection: React.FC = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="delivery-heading space-y-6 md:space-y-8">
         <h2 id="materiales-title" className="text-3xl md:text-5xl font-serif font-bold text-navy-900 leading-tight">Alimentación, movimiento y descanso</h2>
-        <p className="text-lg text-slate-600 leading-relaxed font-medium">Un punto de partida para cada tema. Cada contenido aborda una pregunta del cuidado cotidiano durante la menopausia, para consultar a tu ritmo.</p>
+        <p className="text-lg text-slate-600 leading-relaxed font-medium">¿Qué preparo? Consulta el Banco de Recetas. ¿Cómo empiezo con mis hábitos? Apóyate en la guía y en tu rutina. ¿Quiero profundizar en movimiento, nutrientes o descanso? Vuelve al material de ese tema. Cada parte tiene una función; no necesitas leerlo todo de una vez.</p>
       </div>
       <ul className="delivery-cards" aria-label="Materiales incluidos en tu acceso">
         {materials.map(({ id, title, text, image, alt, width, height, cover }) => (

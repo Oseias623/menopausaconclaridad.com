@@ -24,7 +24,7 @@ const INITIAL_CONTENT: LandingPageContent = {
     text: "No es solo que la ropa apriete. Es llegar a la cocina con hambre, consejos guardados y ninguna idea clara sobre qué preparar.",
     text2: "Buscas respuestas. Guardas consejos. Pero llega la hora de comer y vuelve la misma pregunta: “¿Por dónde empiezo hoy?”",
     highlight: "Lo que buscas es saber qué llevar a la práctica hoy.",
-    closing: "Tener una opción para comer y un primer hábito que puedas empezar, incluso mientras sigues aprendiendo sobre esta etapa.",
+    closing: "Quieres sentarte a comer sin convertir cada plato en otra preocupación. Para empezar, necesitas una receta que puedas elegir por gusto, tiempo y tolerancia, y un hábito que quepa en tu día.",
     cta: "Quiero dejar de improvisar",
     checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
   },
@@ -41,12 +41,12 @@ const INITIAL_CONTENT: LandingPageContent = {
   },
   productShowcase: {
     title: "De los consejos sueltos a los pasos de tu día.",
-    description: "No es otra lista de consejos. La guía aporta ideas para tus comidas y la rutina distribuye hábitos de descanso, hidratación y movimiento. Juntas te dan un punto de partida para saber qué hacer en la mañana, en la tarde y en la noche, según tu perfil.",
+    description: "Menopausia con Claridad conecta esas dos decisiones: qué preparar y por dónde empezar a cuidarte hoy. La guía te ayuda a entender los hábitos de esta etapa; el Banco de Recetas te da ingredientes y pasos para cocinar; y la rutina según tu perfil organiza actividades de mañana, tarde y noche. Puedes empezar por una comida y una actividad, sin cambiarlo todo.",
     items: [
       "Consulta tu rutina desde el celular, sin instalar nada.",
       "Tus respuestas al cuestionario orientan el perfil. Tú eliges la duración de la rutina.",
       "Consulta las actividades de mañana, tarde y noche, y reconoce lo que ya completaste.",
-      "Elige una receta de la guía y revisa sus ingredientes para llevarla a tu día.",
+      "Elige una receta del Banco por gusto y tiempo disponible; consulta sus ingredientes, preparación y las adaptaciones que incluya.",
       "Materiales educativos de alimentación, movimiento, nutrientes y descanso"
     ],
     closing: "No sustituye una consulta médica. Es una herramienta práctica para ayudarte a salir de la confusión y empezar con más claridad.",
@@ -137,7 +137,7 @@ const INITIAL_CONTENT: LandingPageContent = {
   },
   simplePricing: {
     title: "Menos dudas frente al refrigerador. Más claridad para cuidarte cada día.",
-    subtitle: "Menopausia con Claridad reúne la guía de alimentación, tu rutina según perfil y los contenidos de apoyo en un solo acceso. Conecta lo que comes con hábitos de descanso y movimiento, con pasos para llevar a la práctica.",
+    subtitle: "Una receta para decidir qué preparar. Una rutina según tu perfil para saber qué actividad consultar en cada momento del día. Y la guía con los materiales de apoyo para entender y adaptar tus hábitos. Eso es lo que reúne Menopausia con Claridad en un solo acceso: del consejo a una decisión que puedes llevar a tu mesa y a tu día.",
     price: "US$ 19,90",
     cta: "Quiero dejar de improvisar",
     details: "Pago único · Acceso digital inmediato · Garantía de 7 días",
@@ -186,7 +186,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       },
       {
             "question": "¿Por qué elegirlo si puedo encontrar recetas gratis?",
-            "answer": "Las recetas gratuitas pueden ser útiles. Aquí la guía de alimentación para esta etapa se acompaña de una rutina según tu perfil y contenidos complementarios. Compras esos apoyos reunidos para elegir qué llevar a tu día."
+            "answer": "Las recetas gratuitas pueden ser útiles. La diferencia aquí es cómo se acompañan: el Banco te da ingredientes y preparación; la guía explica cómo elegir por gusto, tiempo y tolerancia; y la rutina según tu perfil organiza actividades de mañana, tarde y noche. No necesitas leerlo todo para empezar por una comida y una actividad."
       },
       {
             "question": "¿Sirve si estoy empezando a notar cambios?",
