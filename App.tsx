@@ -6,6 +6,7 @@ import ProblemSection from './components/ProblemSection';
 import IdentificationSection from './components/IdentificationSection';
 import ProductShowcase from './components/ProductShowcase';
 import DeliverablesSection from './components/DeliverablesSection';
+import RecipeExample from './components/RecipeExample';
 import SimplePricing from './components/SimplePricing';
 import GuaranteeSection from './components/GuaranteeSection';
 import FAQSection from './components/FAQSection';
@@ -132,7 +133,7 @@ const INITIAL_CONTENT: LandingPageContent = {
         description: "Ejercicios breves y seguros para activar tu metabolismo y cuidar tu masa muscular, sin gimnasio."
       }
     ],
-    closing: "Herramientas prácticas para que tengas resultados más rápidos, incluidas gratis hoy."
+    closing: "Herramientas prácticas para tu día a día, incluidas en tu acceso."
   },
   simplePricing: {
     title: "Menos dudas frente al refrigerador. Más claridad para cuidarte cada día.",
@@ -265,6 +266,7 @@ const App: React.FC = () => {
         />
 
         <DeliverablesSection />
+        <RecipeExample />
 
         <RoutineExample />
         <ObjectionsSection />

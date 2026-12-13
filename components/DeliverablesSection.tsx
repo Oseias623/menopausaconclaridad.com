@@ -36,6 +36,19 @@ const DeliverablesSection: React.FC = () => (
           </li>
         ))}
       </ul>
+      <div className="mt-12 space-y-8">
+        <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight">Esto es lo que recibes al entrar</h2>
+        <ul className="space-y-6 text-lg text-slate-600 leading-relaxed">
+          <li><strong className="text-navy-900">La guía Menopausia con Claridad:</strong> el mapa para entender qué cambió en esta etapa y cómo ajustar tu rutina sin culpa: sueño, energía y comida práctica, un paso posible a la vez.</li>
+          <li><strong className="text-navy-900">Banco de Recetas (84 páginas):</strong> recetas pensadas para esta etapa, con ingredientes, preparación y opciones de adaptación en las recetas que las incluyen.</li>
+          <li><strong className="text-navy-900">Los 7 Enemigos de la Menopausia</strong></li>
+          <li><strong className="text-navy-900">Nutrientes Clave en la Menopausia:</strong> qué nutrientes merecen atención ahora y dónde encontrarlos en comida de verdad.</li>
+          <li><strong className="text-navy-900">Reset del Ritmo Circadiano:</strong> cómo ordenar tus horarios de luz, comida y descanso para cuidar tu noche desde la tarde.</li>
+          <li><strong className="text-navy-900">Rutinas de Fuerza:</strong> Contenido sobre fuerza y movimiento para el cuidado diario.</li>
+        </ul>
+        <p className="text-lg text-slate-600 leading-relaxed"><strong className="text-navy-900">Cómo se usa:</strong> entras desde el navegador de tu celular, respondes el cuestionario de hábitos y recibes tu rutina de mañana, tarde y noche según tu perfil. Sin instalar aplicaciones.</p>
+        <p className="text-lg font-semibold text-navy-900">Herramientas prácticas para tu día a día, incluidas en tu acceso.</p>
+      </div>
     </div>
   </section>
 );
