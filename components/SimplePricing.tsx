@@ -32,7 +32,7 @@ const SimplePricing: React.FC<SimplePricingProps> = ({ content }) => {
                 <div className="bg-white/5 backdrop-blur-sm border border-gold-500/30 rounded-3xl p-6 md:p-14 mb-10 transform hover:scale-[1.01] transition-transform duration-500 shadow-2xl">
                     <div className="flex flex-col items-center space-y-6">
                         <span className="text-gold-400 font-bold tracking-widest uppercase text-sm">
-                            Oferta Especial
+                            Tu rutina + guía + materiales
                         </span>
                         <div className="flex flex-col items-center justify-center space-y-2">
                             <span className="text-5xl md:text-7xl font-serif font-bold text-white">
@@ -51,6 +51,8 @@ const SimplePricing: React.FC<SimplePricingProps> = ({ content }) => {
                         </div>
                     </div>
                 </div>
+
+                <p className="text-lg text-slate-300 leading-relaxed mb-8">Tu primer uso: accede al programa, responde el cuestionario y conoce tu rutina. Después puedes explorar la guía y los contenidos de alimentación, descanso y movimiento.</p>
 
                 <p className="text-slate-400 text-sm md:text-base font-medium tracking-wide uppercase">
                     {content.details}

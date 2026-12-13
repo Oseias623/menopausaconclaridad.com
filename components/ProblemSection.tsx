@@ -37,6 +37,7 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ content }) => {
 
   return (
     <section
+     
       ref={sectionRef}
       className={`py-14 md:py-24 bg-white text-navy-900 relative overflow-hidden transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
     >
@@ -78,6 +79,7 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ content }) => {
                 {content.closing}
               </p>
 
+              <p className="text-sm font-semibold text-navy-800">Tu rutina + guías · US$19,90 · Pago único</p>
               <a
                 href={content.checkoutUrl || "#pricing"}
                 target={content.checkoutUrl ? "_blank" : "_self"}

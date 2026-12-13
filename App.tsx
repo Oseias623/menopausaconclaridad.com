@@ -5,27 +5,30 @@ import Hero from './components/Hero';
 import ProblemSection from './components/ProblemSection';
 import IdentificationSection from './components/IdentificationSection';
 import ProductShowcase from './components/ProductShowcase';
+import DeliverablesSection from './components/DeliverablesSection';
 import SimplePricing from './components/SimplePricing';
 import GuaranteeSection from './components/GuaranteeSection';
 import FAQSection from './components/FAQSection';
 import CountdownTimer from './components/CountdownTimer';
+import RoutineExample from './components/RoutineExample';
+import ObjectionsSection from './components/ObjectionsSection';
 
 const INITIAL_CONTENT: LandingPageContent = {
   businessName: "Cuidado e Clareza",
-  headline: "No es solo una guía sobre menopausia. Es una experiencia digital para crear tu rutina diaria según tu perfil.",
-  subheadline: "Accede a un webapp simple con un creador de rutinas personalizado por perfil para organizar alimentación, hábitos y pequeños cuidados durante la menopausia.\nAcceso inmediato por US$ 19,90.",
+  headline: "Cuando la ropa aprieta y ya no sabes qué comer, empieza con claridad.",
+  subheadline: "Deja de llegar a la cena con tantos consejos y ninguna decisión. Encuentra recetas en la guía de alimentación para la menopausia y una rutina guiada de mañana, tarde y noche, según tu perfil.",
   problemStatement: {
-    title: "No estás fallando.",
-    subtitle: "Tu cuerpo está cambiando.",
-    text: "Si antes comías igual y te sentías bien, pero ahora todo parece más difícil, no significa que perdiste el control.",
-    text2: "La menopausia cambia la forma en que tu cuerpo responde a la comida, al descanso y a la rutina diaria.",
-    highlight: "Lo que necesitas no es exigirte más. Es tener una guía simple para saber por dónde empezar.",
-    closing: "Menopausia Con Claridad fue creada para ayudarte a ordenar tu alimentación con calma, sin extremos y sin promesas imposibles.",
-    cta: "Quiero acceder a la guía",
+    title: "El malestar ocupa espacio.",
+    subtitle: "Las dudas, también.",
+    text: "No es solo que la ropa apriete. Es llegar a la cocina con hambre, consejos guardados y ninguna idea clara sobre qué preparar.",
+    text2: "Buscas respuestas. Guardas consejos. Pero llega la hora de comer y vuelve la misma pregunta: “¿Por dónde empiezo hoy?”",
+    highlight: "Lo que buscas es saber qué llevar a la práctica hoy.",
+    closing: "Tener una opción para comer y un primer hábito que puedas empezar, incluso mientras sigues aprendiendo sobre esta etapa.",
+    cta: "Quiero dejar de improvisar",
     checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
   },
   identification: {
-    title: "ESTA GUÍA ES PARA TI SI HOY:",
+    title: "ESTO ES PARA TI SI HOY:",
     items: [
       "Quieres saber qué comer sin vivir a dieta",
       "Te sientes confundida con tantos consejos sobre menopausia",
@@ -36,14 +39,14 @@ const INITIAL_CONTENT: LandingPageContent = {
     cta: "No necesitas cambiar toda tu vida de un día para otro.\nNecesitas un primer paso claro y posible."
   },
   productShowcase: {
-    title: "Qué recibes al acceder hoy",
-    description: "Menopausia Con Claridad no fue creado para que descargues un material y lo olvides. Es una experiencia digital en formato webapp, pensada para ayudarte a transformar información en una rutina posible.",
+    title: "De los consejos sueltos a los pasos de tu día.",
+    description: "No es otra lista de consejos. La guía aporta ideas para tus comidas y la rutina distribuye hábitos de descanso, hidratación y movimiento. Juntas te dan un punto de partida para saber qué hacer en la mañana, en la tarde y en la noche, según tu perfil.",
     items: [
-      "Webapp fácil de usar desde el celular",
-      "Creador de rutinas personalizado por perfil para organizar tus hábitos diarios",
-      "Guía educativa sobre alimentación y cuidados en la menopausia",
-      "Ideas simples de comidas, hábitos y pequeños pasos para aplicar en la vida real",
-      "Acceso inmediato para usar a tu ritmo"
+      "Consulta tu rutina desde el celular, sin instalar nada.",
+      "Tus respuestas al cuestionario orientan el perfil. Tú eliges la duración de la rutina.",
+      "Consulta las actividades de mañana, tarde y noche, y reconoce lo que ya completaste.",
+      "Elige una receta de la guía y revisa sus ingredientes para llevarla a tu día.",
+      "Materiales educativos de alimentación, movimiento, nutrientes y descanso"
     ],
     closing: "No sustituye una consulta médica. Es una herramienta práctica para ayudarte a salir de la confusión y empezar con más claridad.",
     image: "/app-mockup.png"
@@ -108,54 +111,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       "La idea no es cambiar tu vida de un día para otro. Es hacer más fácil cuidarte cuando el cuerpo pide apoyo."
     ]
   },
-  realTestimonials: {
-    title: "Lo que dicen mujeres que ya accedieron a la guía",
-    subtitle: "Experiencias reales. Sin exageros. Sin promesas.",
-    items: [
-      { quote: "No me solucionó todo de un día para otro, pero hoy me siento mucho más organizada. Antes comía sin saber si me ayudaba o no.", author: "María, 49 años" },
-      { quote: "Lo que más me gustó es que no te exige perfección. Estoy cansada y esta guía entiende eso.", author: "Claudia, 52 años" },
-      { quote: "Me dio claridad. Y eso, en esta etapa, ya es muchísimo.", author: "Laura, 47 años" },
-      { quote: "No es milagro, pero es real. Hoy me siento menos perdida con mi alimentación.", author: "Patricia, 50 años" },
-      { quote: "Es simple, posible y sin presión. Justo lo que necesitaba.", author: "Ana, 46 años" },
-      { quote: "Me gustó que no promete cosas imposibles. Es una guía para mujeres reales.", author: "Verónica, 54 años" },
-      { quote: "Ahora sé qué comer y qué evitar. Antes era pura confusión.", author: "Isabel, 48 años" },
-
-      {
-        quote: "Las recetas son fáciles y no me estresan. Incluso en días de poco ánimo, consigo hacerlas.",
-        author: "Marta, 51 años",
-      },
-      {
-        quote: "Me sentí capaz. No perfecta, capaz.",
-        author: "Daniela, 45 años",
-      },
-      {
-        quote: "Ingredientes normales, comida real. Eso hace toda la diferencia.",
-        author: "Rosa, 56 años",
-      },
-      {
-        quote: "Me ayudó a organizar mis comidas sin drama.",
-        author: "Silvia, 49 años",
-      },
-
-      {
-        quote: "Pensé que era solo otro ebook, pero me sorprendió por lo claro que es.",
-        author: "Carmen, 53 años",
-      },
-      {
-        quote: "Voy despacio, pero me siento acompañada.",
-        author: "Natalia, 48 años",
-      },
-      {
-        quote: "No me juzga. Eso ya me ganó.",
-        author: "Teresa, 55 años",
-      },
-      {
-        quote: "Es como tener una guía tranquila en casa.",
-        author: "Paula, 46 años",
-      }
-    ],
-    closing: "Cada cuerpo es diferente. Pero tener orientación clara hace toda la diferencia."
-  },
+  realTestimonials: { title: "", subtitle: "", items: [], closing: "" },
   bonuses: {
     title: "Bonos exclusivos para complementar tu guía",
     items: [
@@ -179,16 +135,16 @@ const INITIAL_CONTENT: LandingPageContent = {
     closing: "Herramientas prácticas para que tengas resultados más rápidos, incluidas gratis hoy."
   },
   simplePricing: {
-    title: "Crea tu rutina personalizada por perfil hoy",
-    subtitle: "Webapp + guía digital + materiales de apoyo para organizar tus hábitos con más calma y dirección, a partir de un perfil simple.",
+    title: "Menos dudas frente al refrigerador. Más claridad para cuidarte cada día.",
+    subtitle: "Menopausia con Claridad reúne la guía de alimentación, tu rutina según perfil y los contenidos de apoyo en un solo acceso. Conecta lo que comes con hábitos de descanso y movimiento, con pasos para llevar a la práctica.",
     price: "US$ 19,90",
-    cta: "Sí, quiero crear mi rutina",
+    cta: "Quiero dejar de improvisar",
     details: "Pago único · Acceso digital inmediato · Garantía de 7 días",
     checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
   },
   guarantee: {
-    title: "Garantía de 7 días, sin riesgos",
-    text: "Puedes acceder a la guía, revisarla con calma y ver si este enfoque hace sentido para ti.\n\nSi sientes que no es lo que necesitas ahora, puedes solicitar la devolución dentro del plazo de garantía de Hotmart.",
+    title: "Garantía de 7 días con Hotmart",
+    text: "Revisa tu rutina, la guía y los materiales con calma. Si no es lo que necesitas, puedes solicitar la devolución dentro de los 7 días de garantía, según las condiciones de compra de Hotmart.",
     items: [
       "Acceso inmediato",
       "Pago seguro",
@@ -215,51 +171,60 @@ const INITIAL_CONTENT: LandingPageContent = {
   },
   faq: {
     items: [
-      { question: "¿Es una dieta estricta?", answer: "No. Es una guía práctica para ayudarte a organizar tu alimentación sin extremos, prohibiciones exageradas ni presión por hacerlo perfecto." },
-      { question: "¿Qué recibo después de comprar?", answer: "Recibes acceso digital inmediato a la guía y a los materiales incluidos, para leer y usar a tu ritmo." },
-      { question: "¿Sirve si estoy en premenopausia?", answer: "Puede ayudarte si ya estás notando cambios y quieres organizar tu alimentación con más claridad. El contenido es educativo y práctico." },
-      { question: "¿Cuánto cuesta?", answer: "El acceso completo cuesta US$ 19,90 en pago único." },
-      { question: "¿Esto reemplaza una consulta médica?", answer: "No. Es contenido educativo sobre alimentación y organización diaria. Si tienes síntomas intensos, condiciones de salud o usas medicación, consulta a tu médica o nutricionista." },
-      { question: "¿Tiene garantía?", answer: "Sí. Tienes 7 días de garantía según las condiciones de compra de Hotmart." }
-    ],
-    closing: "No necesitas hacerlo perfecto.\nSolo necesitas empezar con más claridad.",
-    cta: "Acceder ahora por US$ 19,90",
+      {
+            "question": "¿Qué estoy comprando?",
+            "answer": "Acceso al programa digital Menopausia con Claridad: una rutina educativa según tu perfil, una guía de alimentación y contenidos de movimiento, nutrientes y descanso. Todo lo incluido está detallado en esta página."
+      },
+      {
+            "question": "¿Necesito instalar una aplicación?",
+            "answer": "No. El programa se abre desde el navegador de tu celular. Puedes consultar tu rutina y tus materiales desde tu acceso digital."
+      },
+      {
+            "question": "¿Cómo se adapta la rutina a mi perfil?",
+            "answer": "Tus respuestas al cuestionario orientan el perfil y puedes elegir la duración de la rutina. A partir de eso, consultas pasos educativos organizados para el día. No es un diagnóstico ni un plan médico individual."
+      },
+      {
+            "question": "¿Por qué elegirlo si puedo encontrar recetas gratis?",
+            "answer": "Las recetas gratuitas pueden ser útiles. Aquí la guía de alimentación para esta etapa se acompaña de una rutina según tu perfil y contenidos complementarios. Compras esos apoyos reunidos para elegir qué llevar a tu día."
+      },
+      {
+            "question": "¿Sirve si estoy empezando a notar cambios?",
+            "answer": "El contenido también está dirigido a mujeres que empiezan a notar cambios en esta etapa y buscan organizar sus cuidados con más claridad."
+      },
+      {
+            "question": "¿Cómo me ayuda si me preocupa la hinchazón?",
+            "answer": "Si ese malestar te ha llevado a preguntarte qué comer o por dónde empezar, el programa te ofrece recetas para elegir comidas y una secuencia educativa de hábitos para el día. No trata la hinchazón ni garantiza eliminarla. Las molestias persistentes y las necesidades individuales deben valorarse con un profesional de salud."
+      },
+      {
+            "question": "¿Qué puedo empezar a hacer después de acceder?",
+            "answer": "Puedes responder el cuestionario, conocer tu rutina y elegir una receta de la guía. Empieza por una comida y una actividad del día. Comenzar a usar el programa es distinto de obtener un resultado de salud. No se garantiza un plazo para cambios en síntomas o apariencia."
+      },
+      {
+            "question": "¿El pago es mensual? ¿Hay productos adicionales?",
+            "answer": "El precio es US$ 19,90 en un único pago, sin suscripción. Los productos adicionales que se ofrezcan por separado en el checkout son opcionales y tienen su propio precio; no forman parte de esta oferta."
+      },
+      {
+            "question": "¿Cómo funciona la garantía?",
+            "answer": "Tienes 7 días para conocer el programa y solicitar la devolución conforme a las condiciones de compra de Hotmart."
+      },
+      {
+            "question": "¿Esto reemplaza una consulta médica?",
+            "answer": "No. Es contenido educativo sobre alimentación y organización diaria. Si tienes síntomas intensos, condiciones de salud o usas medicación, consulta a tu médica o nutricionista."
+      }
+],
+    closing: "Que la próxima vez que abras el refrigerador, sepas por dónde empezar. Conoce tu rutina y encuentra un primer paso para integrar alimentación, descanso y movimiento en tu día.",
+    cta: "Quiero dejar de improvisar",
     checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
   },
-  heroImage: "/app-mockup.png",
+  heroImage: "/app-rutina-real.webp",
   features: [
     { id: '1', title: 'Alívio Natural', description: 'Entenda quais alimentos ajudam a suavizar os picos de calor e o suor noturno.', icon: 'Heart' },
     { id: '2', title: 'Mente Serena', description: 'Como a nutrição pode ajudar a dissipar o nevoeiro mental e a irritabilidade.', icon: 'Brain' },
     { id: '3', title: 'Energia Real', description: 'Recupere o vigor diário sem precisar de estimulantes ou dietas restritivas.', icon: 'Zap' }
   ],
-  pricing: [{
-    name: "Acesso Total",
-    price: "67,90",
-    features: ["Guia Prático Digital", "Sugestões de Cardápio Calmo", "Lista de Itens Amigos", "Acesso Vitalício"],
-    cta: "QUERO COMEÇAR MEU ACOLHIMENTO",
-    highlighted: true
-  }],
-  testimonials: [
-    {
-      author: "Marta Silveira",
-      role: "52 anos",
-      content: "Eu achava que estava ficando louca com tanta mudança de humor. O guia me trouxe a clareza que eu precisava. Durmo melhor e me sinto mais calma.",
-      avatar: ""
-    },
-    {
-      author: "Patrícia Gomes",
-      role: "48 anos",
-      content: "Simples e direto. Não tem aquelas dietas restritivas que ninguém aguenta. É comida de verdade e carinho com a gente.",
-      avatar: ""
-    },
-    {
-      author: "Cristina Alves",
-      role: "55 anos",
-      content: "O capítulo sobre 'Mente Serena' foi um divisor de águas para mim. Recuperei meu foco no trabalho.",
-      avatar: ""
-    }
-  ],
-  ctaText: "Crear mi rutina por perfil"
+  pricing: [],
+  testimonials: [],
+  ctaText: "Quiero dejar de improvisar"
 };
 
 const App: React.FC = () => {
@@ -298,6 +263,11 @@ const App: React.FC = () => {
         <ProductShowcase
           content={content.productShowcase}
         />
+
+        <DeliverablesSection />
+
+        <RoutineExample />
+        <ObjectionsSection />
 
         <SimplePricing
           content={content.simplePricing}

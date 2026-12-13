@@ -1,4 +1,5 @@
 import React from 'react';
+import RoutinePreview from './RoutinePreview';
 
 interface ProductShowcaseContent {
     title: string;
@@ -19,15 +20,19 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ content }) => {
                 <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
 
                     {/* Mockup Column */}
-                    <div className="order-2 lg:order-1 relative">
-                        <div className="absolute inset-0 bg-gold-400/10 rounded-full blur-[100px] transform scale-75"></div>
-                        <img
-                            src={content.image}
-                            alt="Book Mockup"
-                            width="500"
-                            height="750"
-                            className="relative z-10 w-full max-w-md mx-auto transform hover:scale-105 transition-transform duration-700 drop-shadow-2xl"
-                        />
+                    <div className="order-2 lg:order-1 device-stage">
+                        <div className="device-pair">
+                            <figure className="quiz-figure">
+                                <div className="quiz-device device-shell"><div className="device-glass">
+                                    <div className="device-viewport"><img src="/quiz-premium-screen.webp" srcSet="/quiz-premium-screen-240.webp 240w, /quiz-premium-screen-400.webp 400w, /quiz-premium-screen.webp 660w" sizes="(min-width: 640px) 195px, calc((100vw - 64px) * 0.45)" width="660" height="1305" alt="Cuestionario real: pregunta sobre cómo te sientes al despertar" loading="lazy" /></div>
+                                    <span className="device-island" aria-hidden="true" /><span className="device-home" aria-hidden="true" />
+                                </div></div>
+
+                            </figure>
+                            <figure className="routine-figure"><RoutinePreview animated={false} /></figure>
+                            <div className="device-pair-labels"><span>2. Consulta tus pasos diarios</span><span>1. Responde sobre tus hábitos</span></div>
+                        </div>
+
                     </div>
 
                     {/* Content Column */}

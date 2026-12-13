@@ -1,0 +1,54 @@
+/* Layout and interaction only. Colors/fonts use the existing LIVE utilities.
+   Unlike the reference, essential captions never fade, blur or depend on hover. */
+#materiales-incluidos .delivery-heading { max-width: 760px; }
+#materiales-incluidos .delivery-cards {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;
+  padding: 0; margin: 40px 0 0; list-style: none;
+}
+#materiales-incluidos .delivery-card {
+  min-width: 0; overflow: hidden; position: relative;
+  display: flex; flex-direction: column;
+  outline-offset: 5px; cursor: default;
+}
+#materiales-incluidos .delivery-card:focus-visible {
+  /* LIVE navy-900: focus contrasts with the unchanged white section. */
+  outline: 3px solid #143d2c;
+}
+#materiales-incluidos .delivery-card-image {
+  height: 330px; overflow: hidden;
+  /* LIVE navy-50, also used by the preceding ProductShowcase. */
+  background: #f2fcf5;
+}
+#materiales-incluidos .delivery-card-image img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  transition: transform 240ms ease, filter 240ms ease;
+}
+#materiales-incluidos .delivery-card-cover img { object-fit: contain; }
+#materiales-incluidos .delivery-card-caption {
+  padding: 22px 20px 24px; flex: 1;
+}
+#materiales-incluidos .delivery-card-caption h3 {
+  font-size: 24px; line-height: 1.25; margin: 0 0 10px;
+}
+#materiales-incluidos .delivery-card-caption p {
+  font-size: 16px; line-height: 1.65; font-weight: 500; margin: 0;
+}
+#materiales-incluidos .delivery-cards:has(.delivery-card:focus-visible) .delivery-card:not(:focus-visible) .delivery-card-image img { filter: brightness(.88); }
+#materiales-incluidos .delivery-card:focus-visible .delivery-card-image:not(.delivery-card-cover) img { transform: scale(1.025); }
+@media (hover: hover) and (pointer: fine) {
+  #materiales-incluidos .delivery-cards:has(.delivery-card:hover) .delivery-card:not(:hover):not(:focus-visible) .delivery-card-image img { filter: brightness(.88); }
+  #materiales-incluidos .delivery-card:hover .delivery-card-image:not(.delivery-card-cover) img { transform: scale(1.025); }
+}
+@media (min-width: 640px) {
+  #materiales-incluidos .delivery-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  #materiales-incluidos .delivery-card-image { height: 300px; }
+}
+@media (min-width: 1200px) {
+  #materiales-incluidos .delivery-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #materiales-incluidos .delivery-card-image { height: 308px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #materiales-incluidos .delivery-card-image img { transition: none; }
+  #materiales-incluidos .delivery-card:hover .delivery-card-image img,
+  #materiales-incluidos .delivery-card:focus-visible .delivery-card-image img { transform: none; }
+}

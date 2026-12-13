@@ -7,6 +7,81 @@
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+.phone-frame { width: min(100%, 282px); border: 8px solid transparent; border-radius: 36px; overflow: hidden; box-shadow: none; background: transparent; }
+/* Device chrome is now baked into the genuine premium capture assets. Keep all existing box dimensions. */
+img[src="/app-quiz-real.webp"], img[src="/app-rutina-real.webp"] { border-color: transparent; box-shadow: none; }
+/* Same selector for the data-URI assets in the standalone offline bundle. */
+figure > img[alt^="Cuestionario real"], figure > img[alt^="Rutina real"] { border-color: transparent; box-shadow: none; }
+@media (min-width: 1024px) { .phone-frame { width: 290px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+a:focus-visible { outline: 3px solid #d4af37; outline-offset: 5px; }
+.device-stage { background: #526a5a; color: #fffdf7; border-radius: 24px; padding: 24px 16px; }
+.device-pair { display: grid; grid-template-columns: .65fr 1fr; align-items: start; gap: 12px; max-width: 490px; margin: auto; }
+.quiz-figure { padding-top: 42px; }
+.device-pair figcaption { margin-top: 14px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.6; }
+.device-disclosure { text-align: center; font-size: 12px; line-height: 1.7; margin: 24px auto 0; max-width: 390px; }
+.routine-motion-toggle { display: block; min-height: 44px; padding: 8px 12px; margin: 12px auto 0; border: 1px solid #dfe7df; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fffdf7; background: transparent; }
+.routine-motion-toggle:hover { background: #405547; }
+.routine-motion-toggle:focus-visible { outline: 3px solid #fffdf7; outline-offset: 4px; }
+@media (min-width: 640px) { .device-stage { padding: 32px 24px; } .device-pair { gap: 20px; } .device-pair figcaption { font-size: 14px; } }
+/* iPhone 17 Pro Max frontal approximation: body 78 × 163.4 mm;
+   display 1320 × 2868 at 460ppi. UI is uniformly scaled, not stretched. */
+.device-shell { position: relative; width: 100%; aspect-ratio: 78 / 163.4; border-radius: 14% / 6.7%; background: #101416; padding: 3.25%; box-shadow: inset 0 0 0 1px #727a7b, 0 8px 18px #16221b30; }
+.device-glass { position: relative; width: 100%; height: 100%; border-radius: 11.5% / 5.3%; background: #15221b; overflow: hidden; }
+.device-viewport { position: absolute; inset: 7.2% 0 2.8%; overflow: hidden; }
+.device-viewport img { display: block; width: 100%; height: auto; }
+.device-island { position: absolute; top: 1.5%; left: 35.5%; width: 29%; height: 3.8%; border-radius: 999px; background: #050608; }
+.device-island::after { content: ''; position: absolute; right: 9%; top: 32%; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #152131; }
+.device-home { position: absolute; width: 32%; height: .5%; background: #e2e4e2; bottom: 1.1%; left: 34%; border-radius: 999px; }
+/* Hero-only perspective: the chassis stays fixed; only real screen content moves.
+   The sibling pause button is intentionally outside the transformed device. */
+.hero-diagonal { padding: 22px 14px 0; }
+.hero-diagonal .phone-frame { overflow: visible; border: 0; border-radius: 0; perspective: 1100px; }
+.hero-diagonal .routine-device {
+  transform: rotateX(3deg) rotateY(12deg) rotateZ(5deg);
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 1px #929a96, 2px 1px 0 #65706a,
+    5px 2px 0 #303e36, 8px 3px 0 #18251f,
+    15px 20px 28px -12px #030c0860, 28px 34px 50px -28px #020a0860;
+}
+.hero-diagonal .routine-device::before {
+  content: ''; position: absolute; right: -6px; top: 22%; width: 3px; height: 10%;
+  border-radius: 3px; background: linear-gradient(#7a857f, #2c3b32); pointer-events: none;
+}
+.hero-diagonal .routine-device::after {
+  content: ''; position: absolute; inset: 1px; border-radius: inherit; pointer-events: none;
+  /* Rim reflection, never over screenshot text. */
+  border-top: 1px solid #ffffff50; border-left: 1px solid #ffffff25;
+}
+.hero-diagonal .routine-motion-toggle { position: relative; margin-top: 28px; }
+.hero-diagonal .routine-scroll-image { animation: routine-scroll 9s linear infinite alternate; }
+@media (max-width: 1023px) {
+  .hero-diagonal { padding: 16px 16px 0; }
+  .hero-diagonal .routine-device { transform: rotateX(2deg) rotateY(6deg) rotateZ(3deg); }
+  .hero-diagonal .phone-frame { width: min(100%, 266px); }
+  .hero-diagonal .routine-motion-toggle { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .routine-motion-toggle { display: none; } }
+/* 270ms hold, 8.46s travel, 270ms hold; alternate returns without a reset jump. */
+@keyframes routine-scroll { 0%, 3% { transform: translateY(0); } 97%, 100% { transform: translateY(var(--travel, 0px)); } }
 .animate-marquee {
   animation: marquee 20s linear infinite;
 }
+/* Private photographic proof: original hands/chassis remain entirely still. */
+.hero-hands { min-width: 0; }
+.hands-stage { position: relative; width: 100%; max-width: 560px; aspect-ratio: 450 / 431; overflow: hidden; border-radius: 24px; background: #e9e5e3; box-shadow: 0 18px 42px #020a0830; }
+.hands-composition { position: absolute; width: 630px; height: 431px; left: 0; top: 0; transform-origin: 0 0; }
+.hands-photo { position: absolute; width: 630px; height: 431px; max-width: none; left: -80px; top: 0; }
+.hands-screen { position: absolute; left: -80px; top: 0; width: 660px; height: 1400px; transform-origin: 0 0; transform: matrix3d(0.189393939394,0.0848484848485,0,0,-0.0942857142857,0.19,0,0,0,0,1,0,358,38,0,1); background: #15221b; clip-path: path('M 64 0 L 171 0 Q 163 35 193 42 Q 337 58 472 48 Q 496 43 498 7 L 592 13 Q 654 15 660 69 L 660 1322 Q 660 1383 605 1393 L 68 1386 Q 0 1382 0 1320 L 0 67 Q 0 13 64 0 Z'); }
+.hands-screen-content { position: absolute; top: 70px; left: 0; width: 660px; height: 1330px; overflow: hidden; }
+.hands-scroll { display: block; width: 660px; height: 1922px; max-width: none; animation: hands-scroll 9s linear infinite alternate; }
+@keyframes hands-scroll { 0%,3% { transform: translateY(0); } 97%,100% { transform: translateY(-592px); } }
+/* Opposing static devices; the main routine is always in front. */
+.device-pair { display: block; position: relative; width: 100%; max-width: 430px; aspect-ratio: .72; margin: auto; }
+.device-pair .quiz-figure { position: absolute; width: 48%; right: 7%; top: 12%; padding: 0; z-index: 1; }
+.device-pair .routine-figure { position: absolute; width: 53%; left: 7%; top: 2%; z-index: 2; }
+.device-pair .quiz-device { transform: rotate(12deg); }
+.device-pair .routine-device { transform: rotate(-11deg); box-shadow: inset 0 0 0 1px #727a7b, 5px 12px 25px #16221b60; }
+.device-pair-labels { position: absolute; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center; font-size: 11px; font-weight: 600; line-height: 1.6; }
+@media (min-width: 640px) { .device-pair-labels { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .hands-scroll { animation: none; transform: none; } }
