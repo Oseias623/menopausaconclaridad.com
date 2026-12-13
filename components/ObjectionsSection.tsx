@@ -3,7 +3,7 @@ import React from 'react';
 const objections = [
   ['“No tengo tiempo.”', 'Empieza por una comida y consulta la actividad del momento del día. La guía y los demás contenidos quedan disponibles para volver a ellos cuando lo necesites.'],
   ['“Ya probé otras dietas.”', 'La propuesta conecta ideas de alimentación con hábitos de descanso y movimiento. Conoce tu secuencia del día y elige qué llevar a la práctica, sin empezar por cambiarlo todo.'],
-  ['“No quiero algo rígido.”', 'Puedes elegir recetas de la guía y consultar los contenidos a tu ritmo. La duración de la rutina se elige al comenzar; tus respuestas orientan su perfil.'],
+  ['“No quiero algo rígido.”', 'Puedes elegir recetas del Banco y consultar los contenidos a tu ritmo. La duración de la rutina se elige al comenzar; tus respuestas orientan su perfil.'],
   ['“No quiero instalar otra app.”', 'Abres el programa desde el navegador de tu celular. No necesitas descargar una aplicación de la tienda para consultar tu acceso.'],
 ];
 const ObjectionsSection: React.FC = () => (

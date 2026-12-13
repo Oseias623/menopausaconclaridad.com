@@ -41,7 +41,7 @@ const INITIAL_CONTENT: LandingPageContent = {
   },
   productShowcase: {
     title: "De los consejos sueltos a los pasos de tu día.",
-    description: "Menopausia con Claridad conecta esas dos decisiones: qué preparar y por dónde empezar a cuidarte hoy. La guía te ayuda a entender los hábitos de esta etapa; el Banco de Recetas te da ingredientes y pasos para cocinar; y la rutina según tu perfil organiza actividades de mañana, tarde y noche. Puedes empezar por una comida y una actividad, sin cambiarlo todo.",
+    description: "Menopausia con Claridad conecta dos decisiones de tu día: qué preparar y por dónde empezar a cuidarte hoy. La guía te ayuda a entender los hábitos de esta etapa; el Banco de Recetas te da ingredientes y pasos para cocinar; y la rutina según tu perfil organiza actividades de mañana, tarde y noche. Puedes empezar por una comida y una actividad, sin cambiarlo todo.",
     items: [
       "Consulta tu rutina desde el celular, sin instalar nada.",
       "Tus respuestas al cuestionario orientan el perfil. Tú eliges la duración de la rutina.",
@@ -137,7 +137,7 @@ const INITIAL_CONTENT: LandingPageContent = {
   },
   simplePricing: {
     title: "Menos dudas frente al refrigerador. Más claridad para cuidarte cada día.",
-    subtitle: "Una receta para decidir qué preparar. Una rutina según tu perfil para saber qué actividad consultar en cada momento del día. Y la guía con los materiales de apoyo para entender y adaptar tus hábitos. Eso es lo que reúne Menopausia con Claridad en un solo acceso: del consejo a una decisión que puedes llevar a tu mesa y a tu día.",
+    subtitle: "El Banco de Recetas para decidir qué preparar. Una rutina según tu perfil para saber qué actividad consultar en cada momento del día. Y la guía con los materiales de apoyo para entender y adaptar tus hábitos. Eso es lo que reúne Menopausia con Claridad en un solo acceso: del consejo a una decisión que puedes llevar a tu mesa y a tu día.",
     price: "US$ 19,90",
     cta: "Quiero dejar de improvisar",
     details: "Pago único · Acceso digital inmediato · Garantía de 7 días",
@@ -198,7 +198,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       },
       {
             "question": "¿Qué puedo empezar a hacer después de acceder?",
-            "answer": "Puedes responder el cuestionario, conocer tu rutina y elegir una receta de la guía. Empieza por una comida y una actividad del día. Comenzar a usar el programa es distinto de obtener un resultado de salud. No se garantiza un plazo para cambios en síntomas o apariencia."
+            "answer": "Puedes responder el cuestionario, conocer tu rutina y elegir una receta del Banco. Empieza por una comida y una actividad del día. Comenzar a usar el programa es distinto de obtener un resultado de salud. No se garantiza un plazo para cambios en síntomas o apariencia."
       },
       {
             "question": "¿El pago es mensual? ¿Hay productos adicionales?",
