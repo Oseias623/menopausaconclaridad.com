@@ -13,11 +13,15 @@ import FAQSection from './components/FAQSection';
 import CountdownTimer from './components/CountdownTimer';
 import RoutineExample from './components/RoutineExample';
 import ObjectionsSection from './components/ObjectionsSection';
+import WrongPathSection from './components/WrongPathSection';
+import ComparisonSection from './components/ComparisonSection';
+import PreviewSection from './components/PreviewSection';
+import AudienceSection from './components/AudienceSection';
 
 const INITIAL_CONTENT: LandingPageContent = {
   businessName: "Cuidado e Clareza",
   headline: "Cuando la ropa aprieta y ya no sabes qué comer, empieza con claridad.",
-  subheadline: "Deja de llegar a la cena con tantos consejos y ninguna decisión. Encuentra recetas en la guía de alimentación para la menopausia y una rutina guiada de mañana, tarde y noche, según tu perfil.",
+  subheadline: "Deja de llegar a la cena con tantos consejos y ninguna decisión. Con Decisiones Listas, tu rutina de mañana, tarde y noche y tus recetas quedan organizadas según tu perfil, sin culpa.",
   problemStatement: {
     title: "El malestar ocupa espacio.",
     subtitle: "Las dudas, también.",
@@ -40,16 +44,24 @@ const INITIAL_CONTENT: LandingPageContent = {
     cta: "No necesitas cambiar toda tu vida de un día para otro.\nNecesitas un primer paso claro y posible."
   },
   productShowcase: {
-    title: "De los consejos sueltos a los pasos de tu día.",
-    description: "Menopausia con Claridad conecta dos decisiones de tu día: qué preparar y por dónde empezar a cuidarte hoy. La guía te ayuda a entender los hábitos de esta etapa; el Banco de Recetas te da ingredientes y pasos para cocinar; y la rutina según tu perfil organiza actividades de mañana, tarde y noche. Puedes empezar por una comida y una actividad, sin cambiarlo todo.",
+    eyebrow: "EL MECANISMO",
+    title: "Decisiones Listas: tu día en 3 momentos, sin culpa.",
+    description: "No te faltan consejos. Te faltan decisiones tomadas antes de que llegue el hambre, el cansancio o la noche. Por eso Menopausia con Claridad organiza tu cuidado en tres momentos —mañana, tarde y noche— y te deja la decisión de cada uno lista para consultar, según tu perfil.",
+    moments: [
+      { title: "Mañana — empezar sin improvisar", text: "Tu rutina te muestra el primer paso del día y el Banco de Recetas te ayuda a elegir qué preparar por gusto, tiempo y tolerancia." },
+      { title: "Tarde — no llegar vacía a la cena", text: "Un paso posible en la tarde para que la pregunta de las 19h no te encuentre sin plan." },
+      { title: "Noche — cerrar el día con orden", text: "Actividades de noche organizadas en tu rutina y materiales de descanso para revisar tus horarios con calma." }
+    ],
+    steps: [
+      "Respondes el cuestionario de hábitos.",
+      "Recibes tu rutina de mañana, tarde y noche según tu perfil.",
+      "Eliges una receta del Banco y un paso del día. Empiezas por ahí, sin cambiarlo todo de una vez."
+    ],
     items: [
       "Consulta tu rutina desde el celular, sin instalar nada.",
-      "Tus respuestas al cuestionario orientan el perfil. Tú eliges la duración de la rutina.",
-      "Consulta las actividades de mañana, tarde y noche, y reconoce lo que ya completaste.",
-      "Elige una receta del Banco por gusto y tiempo disponible; consulta sus ingredientes, preparación y las adaptaciones que incluya.",
-      "Materiales educativos de alimentación, movimiento, nutrientes y descanso"
+      "Elige una receta del Banco por gusto y tiempo disponible; consulta sus ingredientes, preparación y las adaptaciones que incluya."
     ],
-    closing: "No sustituye una consulta médica. Es una herramienta práctica para ayudarte a salir de la confusión y empezar con más claridad.",
+    closing: "No es otra lista de prohibiciones. Es tu día ordenado en tres momentos, con la decisión lista antes de que la necesites. No sustituye una consulta médica: es una herramienta práctica para ayudarte a salir de la confusión y empezar con más claridad.",
     image: "/app-mockup.png"
   },
   whyItWorks: {
@@ -136,11 +148,27 @@ const INITIAL_CONTENT: LandingPageContent = {
     closing: "Herramientas prácticas para tu día a día, incluidas en tu acceso."
   },
   simplePricing: {
+    eyebrow: "TODO EN UN SOLO ACCESO",
     title: "Menos dudas frente al refrigerador. Más claridad para cuidarte cada día.",
-    subtitle: "El Banco de Recetas para decidir qué preparar. Una rutina según tu perfil para saber qué actividad consultar en cada momento del día. Y la guía con los materiales de apoyo para entender y adaptar tus hábitos. Eso es lo que reúne Menopausia con Claridad en un solo acceso: del consejo a una decisión que puedes llevar a tu mesa y a tu día.",
+    subtitle: "Esto es lo que reúne Menopausia con Claridad en un solo acceso: del consejo a una decisión que puedes llevar a tu mesa y a tu día.",
+    stack: [
+      { title: "Tu rutina según tu perfil", text: "mañana, tarde y noche, a partir de tus respuestas al cuestionario. Decisiones Listas para consultar en cada momento del día." },
+      { title: "Banco de Recetas (84 páginas)", text: "ingredientes, preparación y opciones de adaptación en las recetas que las incluyen, para elegir por gusto, tiempo y tolerancia." },
+      { title: "La guía Menopausia con Claridad", text: "el mapa para entender qué cambió en esta etapa y ajustar tu rutina sin culpa." },
+      { title: "Los 7 Enemigos de la Menopausia", text: "los hábitos que suelen pesar más en esta etapa y cómo reconocerlos en tu día." },
+      { title: "Nutrientes Clave en la Menopausia", text: "qué nutrientes merecen atención ahora y dónde encontrarlos en comida de verdad." },
+      { title: "Reset del Ritmo Circadiano", text: "cómo ordenar tus horarios de luz, comida y descanso desde la tarde." },
+      { title: "Rutinas de Fuerza", text: "contenido de fuerza y movimiento para tu cuidado diario." }
+    ],
+    anchor: "Todo esto en un solo acceso, desde el navegador de tu celular, sin instalar aplicaciones. Y sin suscripción: no es un pago que se renueva cada mes mientras decides. Es un pago único, y el acceso es de por vida, para volver a tus materiales cuando los necesites. Menos que una cena fuera de casa, una sola vez.",
+    siSolo: [
+      "Si solo te ahorrara la pregunta de las 19h —“¿qué preparo hoy?”—, ¿valdría US$ 19,90?",
+      "Si solo te ordenara la mañana, la tarde y la noche en tres momentos claros, ¿valdría US$ 19,90?",
+      "Si solo te ayudara a sentarte a tu mesa sin convertir cada plato en una lista de prohibiciones, ¿valdría US$ 19,90?"
+    ],
     price: "US$ 19,90",
     cta: "Quiero dejar de improvisar",
-    details: "Pago único · Acceso digital inmediato · Garantía de 7 días",
+    details: "Pago único · Acceso de por vida · Acceso digital inmediato · Garantía de 7 días",
     checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
   },
   guarantee: {
@@ -148,25 +176,28 @@ const INITIAL_CONTENT: LandingPageContent = {
     text: "Revisa tu rutina, la guía y los materiales con calma. Si no es lo que necesitas, puedes solicitar la devolución dentro de los 7 días de garantía, según las condiciones de compra de Hotmart.",
     items: [
       "Acceso inmediato",
+      "Acceso de por vida",
       "Pago seguro",
       "Sin suscripciones"
     ]
   },
   audience: {
     forYou: {
-      title: "Esta guía es para ti si:",
+      title: "Es para ti si:",
       items: [
-        "Buscas claridad y apoyo en la menopausia",
-        "Quieres organizar tu alimentación sin dietas estrictas",
-        "Prefieres un enfoque realista y posible"
+        "Quieres saber qué comer sin vivir a dieta ni prohibirte la mesa familiar",
+        "Llegas a las 19h con hambre, consejos guardados y ninguna decisión",
+        "Prefieres pasos posibles y decisiones listas en vez de reglas extremas",
+        "Buscas organizar mañana, tarde y noche según tu perfil, sin culpa"
       ]
     },
     notForYou: {
       title: "No es para ti si:",
       items: [
-        "Buscas una cura milagrosa",
-        "Esperas resultados instantáneos sin cambios",
-        "Quieres un enfoque médico o clínico"
+        "Buscas una cura, un tratamiento o resultados garantizados",
+        "Esperas bajar de peso o eliminar síntomas en un plazo prometido",
+        "Quieres un plan médico individual o reemplazar a tu profesional de salud",
+        "Prefieres una dieta rígida de prohibiciones en vez de adaptar tu plato"
       ]
     }
   },
@@ -202,7 +233,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       },
       {
             "question": "¿El pago es mensual? ¿Hay productos adicionales?",
-            "answer": "El precio es US$ 19,90 en un único pago, sin suscripción. Los productos adicionales que se ofrezcan por separado en el checkout son opcionales y tienen su propio precio; no forman parte de esta oferta."
+            "answer": "El precio es US$ 19,90 en un único pago, con acceso de por vida y sin suscripción. Los productos adicionales que se ofrezcan por separado en el checkout son opcionales y tienen su propio precio; no forman parte de esta oferta."
       },
       {
             "question": "¿Cómo funciona la garantía?",
@@ -261,15 +292,26 @@ const App: React.FC = () => {
           content={content.identification}
         />
 
+        <WrongPathSection />
+
         <ProductShowcase
           content={content.productShowcase}
         />
+
+        <PreviewSection />
 
         <DeliverablesSection />
         <RecipeExample />
 
         <RoutineExample />
+
+        <ComparisonSection />
+
         <ObjectionsSection />
+
+        <AudienceSection
+          content={content.audience}
+        />
 
         <SimplePricing
           content={content.simplePricing}

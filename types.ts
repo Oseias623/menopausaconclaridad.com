@@ -41,8 +41,11 @@ export interface LandingPageContent {
     cta: string;
   };
   productShowcase: {
+    eyebrow?: string;
     title: string;
     description: string;
+    moments?: { title: string; text: string }[];
+    steps?: string[];
     items: string[];
     closing: string;
     image: string;
@@ -101,8 +104,12 @@ export interface LandingPageContent {
     items: string[];
   };
   simplePricing: {
+    eyebrow?: string;
     title: string;
     subtitle: string;
+    stack?: { title: string; text: string }[];
+    anchor?: string;
+    siSolo?: string[];
     price: string;
     cta: string;
     details: string;
