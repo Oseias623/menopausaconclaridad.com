@@ -2,8 +2,11 @@ import React from 'react';
 import RoutinePreview from './RoutinePreview';
 
 interface ProductShowcaseContent {
+    eyebrow?: string;
     title: string;
     description: string;
+    moments?: { title: string; text: string }[];
+    steps?: string[];
     items: string[];
     closing: string;
     image: string;
@@ -37,6 +40,9 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ content }) => {
 
                     {/* Content Column */}
                     <div className="order-1 lg:order-2 space-y-6 md:space-y-8">
+                        {content.eyebrow && (
+                            <p className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600">{content.eyebrow}</p>
+                        )}
                         <h2 className="text-3xl md:text-5xl font-serif font-bold text-navy-900 leading-tight">
                             {content.title}
                         </h2>
@@ -44,6 +50,28 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ content }) => {
                         <p className="text-lg text-slate-600 leading-relaxed font-medium">
                             {content.description}
                         </p>
+
+                        {content.moments && (
+                            <div className="grid sm:grid-cols-3 gap-4">
+                                {content.moments.map((moment) => (
+                                    <article key={moment.title} className="bg-navy-50 p-5 rounded-2xl border border-navy-100">
+                                        <h3 className="font-serif font-bold text-navy-900 mb-2">{moment.title}</h3>
+                                        <p className="text-slate-600 leading-relaxed">{moment.text}</p>
+                                    </article>
+                                ))}
+                            </div>
+                        )}
+
+                        {content.steps && (
+                            <ol className="space-y-3">
+                                {content.steps.map((step, index) => (
+                                    <li key={step} className="flex items-start space-x-3">
+                                        <span className="mt-0.5 w-6 h-6 rounded-full bg-gold-500 text-navy-900 font-bold text-sm flex items-center justify-center shrink-0">{index + 1}</span>
+                                        <span className="text-navy-800 text-lg">{step}</span>
+                                    </li>
+                                ))}
+                            </ol>
+                        )}
 
                         <ul className="space-y-4">
                             {content.items.map((item, index) => (
