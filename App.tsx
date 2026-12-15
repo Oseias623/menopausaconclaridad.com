@@ -17,6 +17,11 @@ import WrongPathSection from './components/WrongPathSection';
 import ComparisonSection from './components/ComparisonSection';
 import PreviewSection from './components/PreviewSection';
 import AudienceSection from './components/AudienceSection';
+import { withTrackingParams } from './services/tracking';
+
+const CHECKOUT_URL = withTrackingParams(
+  'https://pay.hotmart.com/A103597268E?checkoutMode=10'
+);
 
 const INITIAL_CONTENT: LandingPageContent = {
   businessName: "Cuidado e Clareza",
@@ -30,7 +35,7 @@ const INITIAL_CONTENT: LandingPageContent = {
     highlight: "Lo que buscas es saber qué llevar a la práctica hoy.",
     closing: "Quieres sentarte a comer sin convertir cada plato en otra preocupación. Para empezar, necesitas una receta que puedas elegir por gusto, tiempo y tolerancia, y un hábito que quepa en tu día.",
     cta: "Quiero dejar de improvisar",
-    checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
+    checkoutUrl: CHECKOUT_URL
   },
   identification: {
     title: "ESTO ES PARA TI SI HOY:",
@@ -169,7 +174,7 @@ const INITIAL_CONTENT: LandingPageContent = {
     price: "US$ 19,90",
     cta: "Quiero dejar de improvisar",
     details: "Pago único · Acceso de por vida · Acceso digital inmediato · Garantía de 7 días",
-    checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
+    checkoutUrl: CHECKOUT_URL
   },
   guarantee: {
     title: "Garantía de 7 días con Hotmart",
@@ -246,7 +251,7 @@ const INITIAL_CONTENT: LandingPageContent = {
 ],
     closing: "Que la próxima vez que abras el refrigerador, sepas por dónde empezar. Conoce tu rutina y encuentra un primer paso para integrar alimentación, descanso y movimiento en tu día.",
     cta: "Quiero dejar de improvisar",
-    checkoutUrl: "https://pay.hotmart.com/A103597268E?checkoutMode=10"
+    checkoutUrl: CHECKOUT_URL
   },
   heroImage: "/app-rutina-real.webp",
   features: [
