@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# WebP gerados no prebuild a partir de assets-b64/
+public/app-mockup.webp
+public/recipe-bowl.webp
+public/recipe-salad.webp
+public/recipe-breakfast.webp
