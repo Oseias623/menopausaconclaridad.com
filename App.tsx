@@ -67,7 +67,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       "Elige una receta del Banco por gusto y tiempo disponible; consulta sus ingredientes, preparación y las adaptaciones que incluya."
     ],
     closing: "No es otra lista de prohibiciones. Es tu día ordenado en tres momentos, con la decisión lista antes de que la necesites. No sustituye una consulta médica: es una herramienta práctica para ayudarte a salir de la confusión y empezar con más claridad.",
-    image: "/app-mockup.png"
+    image: "/app-mockup.webp"
   },
   whyItWorks: {
     title: "Porque en esta etapa, seguir haciendo lo mismo ya no alcanza",
@@ -92,7 +92,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       "Organización sin estrés"
     ],
     closing: "Porque cuando tu rutina se ordena, tu mente se calma.",
-    image: "/app-mockup.png"
+    image: "/app-mockup.webp"
   },
   guideContents: {
     title: "Qué vas a encontrar dentro de la guía",
@@ -110,15 +110,15 @@ const INITIAL_CONTENT: LandingPageContent = {
     title: "Recetas pensadas para el día a día",
     cards: [
       {
-        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop&fm=webp", // Healthy bowl/simple meal
+        image: "/recipe-bowl.webp", // Healthy bowl/simple meal
         text: "Opciones simples, nutritivas y fáciles."
       },
       {
-        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop&fm=webp", // Fresh salad components
+        image: "/recipe-salad.webp", // Fresh salad components
         text: "Ingredientes accesibles para el día a día."
       },
       {
-        image: "https://images.unsplash.com/photo-1493770348161-369560ae357d?q=80&w=800&auto=format&fit=crop&fm=webp", // Simple nutritious breakfast/snack
+        image: "/recipe-breakfast.webp", // Simple nutritious breakfast/snack
         text: "Preparaciones posibles, incluso en días de poco ánimo."
       }
     ],

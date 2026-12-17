@@ -60,8 +60,10 @@ const DailyRoutineApp: React.FC<DailyRoutineAppProps> = ({ content }) => {
                         <img
                             src={content.image}
                             alt="App Daily Routine Interface"
-                            width="500"
-                            height="750"
+                            width="768"
+                            height="768"
+                            loading="lazy"
+                            decoding="async"
                             className="relative z-10 w-full max-w-sm mx-auto transform hover:-translate-y-2 transition-transform duration-500 drop-shadow-2xl rounded-3xl border-4 border-navy-900/10"
                         />
                         {/* Floating Badge */}
