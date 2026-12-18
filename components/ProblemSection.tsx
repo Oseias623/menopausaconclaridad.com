@@ -13,6 +13,7 @@ interface ProblemSectionProps {
   }
 }
 
+// Support block: narrative on the left, highlight + CTA on the right (stacked on mobile).
 const ProblemSection: React.FC<ProblemSectionProps> = ({ content }) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -37,9 +38,8 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ content }) => {
 
   return (
     <section
-     
       ref={sectionRef}
-      className={`py-14 md:py-24 bg-white text-navy-900 relative overflow-hidden transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+      className={`py-16 md:py-24 bg-white text-navy-900 relative overflow-hidden transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
     >
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-5 pointer-events-none">
@@ -47,44 +47,42 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ content }) => {
         <div className="absolute top-[40%] -right-[10%] w-[40%] h-[40%] rounded-full bg-navy-900 blur-[100px]"></div>
       </div>
 
-      <div className={`max-w-4xl mx-auto px-4 sm:px-6 relative z-10 transition-transform duration-1000 transform ${isVisible ? 'translate-y-0' : 'translate-y-20'}`}>
-        <div className="text-center space-y-8 md:space-y-12">
+      <div className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 transition-transform duration-1000 transform ${isVisible ? 'translate-y-0' : 'translate-y-20'}`}>
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
-          <div className="space-y-4">
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-navy-900 leading-tight">
-              {content.title}
-            </h2>
-            <h3 className="text-2xl md:text-4xl font-serif font-bold text-navy-900 opacity-60">
-              {content.subtitle}
-            </h3>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-8 text-lg md:text-xl text-navy-800 leading-relaxed font-medium">
-            <p className="font-serif italic font-light text-2xl">
+          <div className="space-y-6 text-center lg:text-left">
+            <div className="space-y-2">
+              <h2 className="text-3xl md:text-5xl font-serif font-bold text-navy-900 leading-tight">
+                {content.title}
+              </h2>
+              <p className="text-2xl md:text-4xl font-serif font-bold text-navy-900 opacity-60">
+                {content.subtitle}
+              </p>
+            </div>
+            <p className="font-serif italic font-light text-xl md:text-2xl text-navy-800 leading-relaxed">
               "{content.text}"
             </p>
-
-            <p className="text-slate-600">
+            <p className="text-lg text-slate-600 leading-relaxed">
               {content.text2}
             </p>
+          </div>
 
-            <div className="bg-navy-50 p-5 md:p-8 rounded-2xl border-l-4 border-gold-500 shadow-sm my-8 transform transition-transform duration-700 hover:scale-[1.02]">
-              <p className="text-xl md:text-2xl font-bold text-navy-900">
+          <div className="space-y-6 text-center lg:text-left">
+            <div className="bg-navy-50 p-6 md:p-8 rounded-2xl border-l-4 border-gold-500 shadow-sm">
+              <p className="text-xl md:text-2xl font-bold text-navy-900 leading-snug">
                 {content.highlight}
               </p>
             </div>
-
-            <div className="space-y-6">
-              <p className="text-slate-600">
-                {content.closing}
-              </p>
-
+            <p className="text-lg text-slate-600 leading-relaxed">
+              {content.closing}
+            </p>
+            <div className="space-y-3">
               <p className="text-sm font-semibold text-navy-800">Tu rutina + guías · US$19,90 · Pago único</p>
               <a
                 href={content.checkoutUrl || "#pricing"}
                 target={content.checkoutUrl ? "_blank" : "_self"}
                 rel={content.checkoutUrl ? "noopener noreferrer" : ""}
-                className="inline-block bg-gold-500 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-gold-600 hover:shadow-gold-500/30 hover:scale-105 transform transition-all duration-300 uppercase tracking-wide"
+                className="inline-block bg-gold-500 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-gold-600 hover:shadow-gold-500/30 transform transition-all duration-300 uppercase tracking-wide"
               >
                 {content.cta}
               </a>

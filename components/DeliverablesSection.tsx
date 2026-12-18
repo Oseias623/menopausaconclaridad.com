@@ -11,10 +11,22 @@ const materials = [
   { id: 'descanso', title: 'Descanso', text: 'Hábitos y ritmo circadiano para revisar tu descanso.', image: 'descanso.webp', alt: '', width: 770, height: 1088 },
 ];
 
+const CARD_SIZES = '(min-width: 1024px) 352px, (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 32px)';
+
+const included = [
+  ['La guía Menopausia con Claridad:', 'el mapa para entender qué cambió en esta etapa y cómo ajustar tu rutina sin culpa: sueño, energía y comida práctica, un paso posible a la vez.'],
+  ['Banco de Recetas (84 páginas):', 'recetas pensadas para esta etapa, con ingredientes, preparación y opciones de adaptación en las recetas que las incluyen.'],
+  ['Los 7 Enemigos de la Menopausia', ''],
+  ['Nutrientes Clave en la Menopausia:', 'qué nutrientes merecen atención ahora y dónde encontrarlos en comida de verdad.'],
+  ['Reset del Ritmo Circadiano:', 'cómo ordenar tus horarios de luz, comida y descanso para cuidar tu noche desde la tarde.'],
+  ['Rutinas de Fuerza:', 'Contenido sobre fuerza y movimiento para el cuidado diario.'],
+];
+
 const DeliverablesSection: React.FC = () => (
-  <section id="materiales-incluidos" aria-labelledby="materiales-title" className="py-14 md:py-24 bg-white text-navy-900 border-t border-navy-100">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="delivery-heading space-y-6 md:space-y-8">
+  <section id="materiales-incluidos" aria-labelledby="materiales-title" className="py-16 md:py-24 bg-white text-navy-900 border-t border-navy-100">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="delivery-heading space-y-6">
+        <p className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600">Contenido incluido</p>
         <h2 id="materiales-title" className="text-3xl md:text-5xl font-serif font-bold text-navy-900 leading-tight">Alimentación, movimiento y descanso</h2>
         <p className="text-lg text-slate-600 leading-relaxed font-medium">¿Qué preparo? Consulta el Banco de Recetas. ¿Cómo empiezo con mis hábitos? Apóyate en la guía y en tu rutina. ¿Quiero profundizar en movimiento, nutrientes o descanso? Vuelve al material de ese tema. Cada parte tiene una función; no necesitas leerlo todo de una vez.</p>
       </div>
@@ -24,9 +36,7 @@ const DeliverablesSection: React.FC = () => (
             <div className={`delivery-card-image${cover ? ' delivery-card-cover' : ''}`}>
               <img src={`/deliverables/${image}`}
                 srcSet={[240, 360, 480, 640].map(size => `/deliverables/${id}-${size}.webp ${size}w`).concat(`/deliverables/${image} ${width}w`).join(', ')}
-                sizes={cover
-                  ? '(min-width: 1280px) 227px, (min-width: 1200px) calc((100vw - 144px) / 5), (min-width: 1024px) 213px, (min-width: 640px) 213px, 234px'
-                  : '(min-width: 1280px) 227px, (min-width: 1200px) calc((100vw - 144px) / 5), (min-width: 1024px) calc((100vw - 104px) / 3), (min-width: 640px) calc((100vw - 88px) / 3), calc(100vw - 32px)'}
+                sizes={CARD_SIZES}
                 alt={alt} width={width} height={height} loading="lazy" decoding="async" />
             </div>
             <div className="delivery-card-caption">
@@ -36,18 +46,21 @@ const DeliverablesSection: React.FC = () => (
           </li>
         ))}
       </ul>
-      <div className="mt-12 space-y-8">
+
+      <div className="mt-14 md:mt-20 bg-navy-50 rounded-3xl border border-navy-100 p-6 md:p-10 space-y-8">
         <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight">Esto es lo que recibes al entrar</h2>
-        <ul className="space-y-6 text-lg text-slate-600 leading-relaxed">
-          <li><strong className="text-navy-900">La guía Menopausia con Claridad:</strong> el mapa para entender qué cambió en esta etapa y cómo ajustar tu rutina sin culpa: sueño, energía y comida práctica, un paso posible a la vez.</li>
-          <li><strong className="text-navy-900">Banco de Recetas (84 páginas):</strong> recetas pensadas para esta etapa, con ingredientes, preparación y opciones de adaptación en las recetas que las incluyen.</li>
-          <li><strong className="text-navy-900">Los 7 Enemigos de la Menopausia</strong></li>
-          <li><strong className="text-navy-900">Nutrientes Clave en la Menopausia:</strong> qué nutrientes merecen atención ahora y dónde encontrarlos en comida de verdad.</li>
-          <li><strong className="text-navy-900">Reset del Ritmo Circadiano:</strong> cómo ordenar tus horarios de luz, comida y descanso para cuidar tu noche desde la tarde.</li>
-          <li><strong className="text-navy-900">Rutinas de Fuerza:</strong> Contenido sobre fuerza y movimiento para el cuidado diario.</li>
+        <ul className="grid md:grid-cols-2 gap-x-10 gap-y-5 text-lg text-slate-600 leading-relaxed">
+          {included.map(([bold, text]) => (
+            <li key={bold} className="flex items-start gap-3">
+              <span className="text-gold-600 font-bold mt-0.5" aria-hidden="true">✓</span>
+              <span><strong className="text-navy-900">{bold}</strong>{text ? ` ${text}` : ''}</span>
+            </li>
+          ))}
         </ul>
-        <p className="text-lg text-slate-600 leading-relaxed"><strong className="text-navy-900">Cómo se usa:</strong> entras desde el navegador de tu celular, respondes el cuestionario de hábitos y recibes tu rutina de mañana, tarde y noche según tu perfil. Sin instalar aplicaciones.</p>
-        <p className="text-lg font-semibold text-navy-900">Herramientas prácticas para tu día a día, incluidas en tu acceso.</p>
+        <div className="grid md:grid-cols-2 gap-6 pt-2 border-t border-navy-100">
+          <p className="text-lg text-slate-600 leading-relaxed pt-6"><strong className="text-navy-900">Cómo se usa:</strong> entras desde el navegador de tu celular, respondes el cuestionario de hábitos y recibes tu rutina de mañana, tarde y noche según tu perfil. Sin instalar aplicaciones.</p>
+          <p className="text-lg font-semibold text-navy-900 pt-6">Herramientas prácticas para tu día a día, incluidas en tu acceso.</p>
+        </div>
       </div>
     </div>
   </section>

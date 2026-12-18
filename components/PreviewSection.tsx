@@ -14,8 +14,8 @@ const screens = [
 ];
 
 const PreviewSection: React.FC = () => (
-  <section aria-labelledby="preview-title" className="py-14 md:py-24 bg-navy-50 text-navy-900 border-t border-navy-100">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section aria-labelledby="preview-title" className="py-16 md:py-24 bg-navy-50 text-navy-900 border-t border-navy-100">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600 mb-4">Por dentro</p>
       <h2 id="preview-title" className="text-3xl md:text-5xl font-serif font-bold leading-tight mb-6">
         Lo que ves es lo que recibes

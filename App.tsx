@@ -17,6 +17,7 @@ import WrongPathSection from './components/WrongPathSection';
 import ComparisonSection from './components/ComparisonSection';
 import PreviewSection from './components/PreviewSection';
 import AudienceSection from './components/AudienceSection';
+import Footer from './components/Footer';
 import { withTrackingParams } from './services/tracking';
 
 const CHECKOUT_URL = withTrackingParams(
@@ -282,6 +283,7 @@ const App: React.FC = () => {
       <CountdownTimer />
       <div className="h-10" />
       <main>
+        {/* 1. Hero: headline + CTA + visual real */}
         <Hero
           headline={content.headline}
           subheadline={content.subheadline}
@@ -289,58 +291,31 @@ const App: React.FC = () => {
           image={content.heroImage}
         />
 
-        <ProblemSection
-          content={content.problemStatement}
-        />
-
-        <IdentificationSection
-          content={content.identification}
-        />
-
+        {/* Apoio: problema, identificação e caminho errado */}
+        <ProblemSection content={content.problemStatement} />
+        <IdentificationSection content={content.identification} />
         <WrongPathSection />
 
-        <ProductShowcase
-          content={content.productShowcase}
-        />
-
+        {/* 2. Demonstração: mecanismo, por dentro e exemplo de rotina */}
+        <ProductShowcase content={content.productShowcase} />
         <PreviewSection />
+        <RoutineExample />
 
+        {/* 3. Conteúdo incluído: materiais + exemplo real do Banco */}
         <DeliverablesSection />
         <RecipeExample />
 
-        <RoutineExample />
-
+        {/* Apoio: comparação, objeções e para quem é */}
         <ComparisonSection />
-
         <ObjectionsSection />
+        <AudienceSection content={content.audience} />
 
-        <AudienceSection
-          content={content.audience}
-        />
-
-        <SimplePricing
-          content={content.simplePricing}
-        />
-
-        <GuaranteeSection
-          content={content.guarantee}
-        />
-
-        <FAQSection
-          content={content.faq}
-        />
-
-        {/* 
-        <section className="py-24 bg-[#0f1115] text-white relative border-y-4 border-amber-500">
-           ... (removed old quote section) ...
-        </section>
-        <Testimonials testimonials={content.testimonials} />
-        <Pricing pricing={content.pricing} />
-        <section className="py-16 bg-slate-50 text-center border-t border-slate-100">
-           ... (removed old trust badges, simple pricing component handles trust if needed or we can re-add) ...
-        </section>
-        */}
+        {/* 4. Oferta · 5. Garantia · 6. FAQ */}
+        <SimplePricing content={content.simplePricing} />
+        <GuaranteeSection content={content.guarantee} />
+        <FAQSection content={content.faq} />
       </main>
+      <Footer />
 
 
 

@@ -7,8 +7,8 @@ const objections = [
   ['“No quiero instalar otra app.”', 'Abres el programa desde el navegador de tu celular. No necesitas descargar una aplicación de la tienda para consultar tu acceso.'],
 ];
 const ObjectionsSection: React.FC = () => (
-  <section aria-labelledby="objections-title" className="py-14 md:py-24 bg-white text-navy-900 border-t border-navy-100">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section aria-labelledby="objections-title" className="py-16 md:py-24 bg-white text-navy-900 border-t border-navy-100">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-12 space-y-6">
         <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight">Cuidarte no es prohibirte todo</h2>
         <p className="text-lg text-slate-600 leading-relaxed">En la menopausia, cuidarte no debería significar dejar las tortillas, el pan o la mesa con tu familia. Puedes explorar opciones y adaptaciones para cuidar tu alimentación sin convertir cada comida en una lista de prohibiciones.</p>

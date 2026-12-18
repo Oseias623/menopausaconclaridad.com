@@ -18,8 +18,8 @@ interface ProductShowcaseProps {
 
 const ProductShowcase: React.FC<ProductShowcaseProps> = ({ content }) => {
     return (
-        <section className="py-14 md:py-24 bg-white text-navy-900 border-t border-navy-100">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-16 md:py-24 bg-white text-navy-900 border-t border-navy-100">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
 
                     {/* Mockup Column */}
@@ -52,7 +52,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ content }) => {
                         </p>
 
                         {content.moments && (
-                            <div className="grid sm:grid-cols-3 gap-4">
+                            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
                                 {content.moments.map((moment) => (
                                     <article key={moment.title} className="bg-navy-50 p-5 rounded-2xl border border-navy-100">
                                         <h3 className="font-serif font-bold text-navy-900 mb-2">{moment.title}</h3>

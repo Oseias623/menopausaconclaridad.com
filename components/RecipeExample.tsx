@@ -1,8 +1,8 @@
 import React from 'react';
 
 const RecipeExample: React.FC = () => (
-  <section aria-labelledby="recipe-example-title" className="py-14 md:py-24 bg-navy-50 text-navy-900 border-t border-navy-100">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+  <section aria-labelledby="recipe-example-title" className="py-16 md:py-24 bg-navy-50 text-navy-900 border-t border-navy-100">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
       <div className="space-y-6">
         <h2 id="recipe-example-title" className="text-3xl md:text-4xl font-serif font-bold leading-tight">Un ejemplo real, de adentro del Banco</h2>
         <p className="text-lg text-slate-600 leading-relaxed">Huevos rancheros con espinacas: dos tortillas, dos huevos y salsa con espinaca. El plato de siempre, pensado para esta etapa.</p>
