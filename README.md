@@ -25,7 +25,15 @@ npm run dev -- --host 127.0.0.1
 ```
 
 O decode gera imagens a partir de assets-b64; é necessário antes da primeira
-prévia dev. O build já o executa automaticamente:
+prévia dev. O build possui hook prebuild, mas ambientes com ignore-scripts podem pulá-lo.
+Para garantir os assets nesses ambientes, execute o decode explicitamente antes
+do build:
+
+```sh
+node scripts/decode-assets.mjs
+```
+
+Build e prévia:
 
 ```sh
 npm run build
