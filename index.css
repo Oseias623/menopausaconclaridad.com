@@ -89,3 +89,17 @@ a:focus-visible { outline: 3px solid #d4af37; outline-offset: 5px; }
 .offer-visual { position: relative; width: min(100%, 340px); aspect-ratio: 1 / 1; margin: auto; }
 .offer-visual .offer-cover { position: absolute; left: 0; top: 4%; width: 62%; height: auto; border-radius: 10px; box-shadow: 0 18px 36px #16221b40, 0 0 0 1px #16221b14; }
 .offer-visual .offer-phone { position: absolute; right: 0; bottom: 0; width: 44%; filter: drop-shadow(0 14px 24px #16221b50); }
+/* Hero product: real guide cover as a book + real routine capture on a phone. */
+.hero-product { position: relative; aspect-ratio: 1 / 1; margin: auto; perspective: 1400px; }
+.hero-book { position: absolute; left: 1%; top: 7%; width: 58%; transform: rotateY(-16deg) rotateX(2deg); transform-style: preserve-3d; border-radius: 4px 12px 12px 4px; box-shadow: -10px 22px 44px #02100a80, 0 0 0 1px #ffffff20; background: #e6efe8; }
+.hero-book::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5%; border-radius: 4px 0 0 4px; background: linear-gradient(90deg, #0b1f16 0%, #ffffff30 45%, #0b1f1600 100%); pointer-events: none; }
+.hero-book img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.hero-phone { position: absolute; right: 0; bottom: 0; width: 46%; filter: drop-shadow(0 18px 30px #02100a90); }
+/* Testimonial band: CSS marquee, pausable; reduced motion → scrollable row. */
+.testimonial-viewport { overflow: hidden; padding: 4px 0 8px; }
+.testimonial-track { display: flex; gap: 24px; width: max-content; padding: 0 16px; margin: 0; list-style: none; animation: testimonial-scroll 70s linear infinite; }
+.testimonial-card { width: 300px; }
+@media (min-width: 768px) { .testimonial-card { width: 360px; } }
+.testimonial-viewport:hover .testimonial-track, .testimonial-viewport:focus-within .testimonial-track, .testimonial-viewport[data-paused] .testimonial-track { animation-play-state: paused; }
+@keyframes testimonial-scroll { to { transform: translateX(calc(-50% - 12px)); } }
+@media (prefers-reduced-motion: reduce) { .testimonial-viewport { overflow-x: auto; } .testimonial-track { animation: none; } }

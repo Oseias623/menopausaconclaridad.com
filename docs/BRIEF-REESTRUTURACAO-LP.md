@@ -56,8 +56,10 @@ Proposta de organização para a prévia, sujeita à aprovação visual:
 Redistribuir os argumentos atuais de problema, identificação e objeções
 nesses blocos ou em blocos de apoio. Não eliminar argumentos ou reescrever
 copy silenciosamente: apresentar proposta de cortes se necessária.
-Não forçar correspondência para blocos de especialista/depoimentos:
-não há autorização para inventar pessoas ou prova social.
+Não forçar correspondência para o bloco de especialista: não há pessoa
+comprovada. Depoimentos: em 2026-12-18 Oseias autorizou reutilizar os 15
+depoimentos que estavam no repo (`realTestimonials`), em faixa após o hero.
+Ancoragem de preço (de US$ 39,90 por US$ 19,90) autorizada na mesma data.
 
 ## Preservar
 

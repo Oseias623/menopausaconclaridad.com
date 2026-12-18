@@ -110,6 +110,7 @@ export interface LandingPageContent {
     stack?: { title: string; text: string }[];
     anchor?: string;
     siSolo?: string[];
+    anchorPrice?: string;
     price: string;
     cta: string;
     details: string;

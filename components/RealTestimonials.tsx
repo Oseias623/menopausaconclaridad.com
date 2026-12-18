@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 
 interface TestimonialItem {
     quote: string;
@@ -17,82 +17,47 @@ interface RealTestimonialsProps {
     content: RealTestimonialsContent;
 }
 
+// Testimonial band (reference skeleton: carousel after the hero).
+// CSS marquee, paused on hover/focus or with the button; reduced motion → plain scroll row.
 const RealTestimonials: React.FC<RealTestimonialsProps> = ({ content }) => {
-    const scrollRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const scrollContainer = scrollRef.current;
-        if (!scrollContainer) return;
-
-        let animationFrameId: number;
-        let lastScrollTime = 0;
-        const speed = 0.5; // Pixels per frame
-
-        const scroll = (timestamp: number) => {
-            if (!lastScrollTime) lastScrollTime = timestamp;
-
-            if (scrollContainer) {
-                if (scrollContainer.scrollLeft >= (scrollContainer.scrollWidth - scrollContainer.clientWidth) / 2) {
-                    scrollContainer.scrollLeft = 0;
-                } else {
-                    scrollContainer.scrollLeft += speed;
-                }
-            }
-            animationFrameId = requestAnimationFrame(scroll);
-        };
-
-        animationFrameId = requestAnimationFrame(scroll);
-
-        return () => cancelAnimationFrame(animationFrameId);
-    }, []);
-
-    // Duplicate items to create infinite scroll effect
-    const displayItems = [...content.items, ...content.items, ...content.items];
+    const [paused, setPaused] = useState(false);
+    if (!content.items.length) return null;
+    const track = [...content.items, ...content.items];
 
     return (
-        <section className="py-24 bg-navy-50 text-navy-900 border-t border-navy-100 overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12">
-                <div className="text-center space-y-4">
-                    <h2 className="text-3xl md:text-4xl font-serif font-bold text-navy-900 leading-tight">
-                        {content.title}
-                    </h2>
-                    {content.subtitle && (
-                        <p className="text-lg text-slate-600 font-medium italic">
-                            {content.subtitle}
-                        </p>
-                    )}
-                </div>
+        <section aria-labelledby="testimonials-title" className="py-16 md:py-24 bg-navy-50 text-navy-900 border-b border-navy-100 overflow-hidden">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 md:mb-12 text-center space-y-4">
+                <p className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600">Testimonios</p>
+                <h2 id="testimonials-title" className="text-3xl md:text-5xl font-serif font-bold leading-tight">{content.title}</h2>
+                {content.subtitle && <p className="text-lg text-slate-600 font-medium italic">{content.subtitle}</p>}
             </div>
 
-            <div
-                ref={scrollRef}
-                className="flex overflow-x-auto gap-6 px-4 pb-8 scrollbar-hide snap-x"
-                style={{ scrollBehavior: 'auto' }}
-            >
-                {displayItems.map((item, index) => (
-                    <div
-                        key={index}
-                        className="flex-shrink-0 w-[300px] md:w-[350px] bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden snap-center flex flex-col"
-                    >
-                        <div className="p-8 flex flex-col flex-grow">
-                            <div className="flex-grow">
-                                <p className="text-lg text-slate-700 leading-relaxed italic mb-6 relative">
-                                    <span className="text-4xl text-gold-300 absolute -top-4 -left-2 font-serif opacity-50">“</span>
-                                    {item.quote}
-                                </p>
-                            </div>
-                            <div className="pt-4 border-t border-slate-50 mt-auto">
-                                <p className="font-bold text-navy-900 text-sm uppercase tracking-wide opacity-80">— {item.author}</p>
-                            </div>
-                        </div>
-                    </div>
-                ))}
+            <div className="testimonial-viewport" data-paused={paused ? 'true' : undefined}>
+                <ul className="testimonial-track" aria-label="Testimonios de usuarias">
+                    {track.map((item, index) => (
+                        <li
+                            key={`${item.author}-${index}`}
+                            aria-hidden={index >= content.items.length ? 'true' : undefined}
+                            className="testimonial-card bg-white rounded-2xl border border-navy-100 shadow-sm p-7 flex flex-col"
+                        >
+                            <p className="text-gold-500 font-serif text-4xl leading-none mb-3" aria-hidden="true">“</p>
+                            <blockquote className="flex-grow text-lg text-slate-700 leading-relaxed italic">{item.quote}</blockquote>
+                            <p className="pt-4 mt-5 border-t border-navy-100 font-bold text-navy-900 text-sm uppercase tracking-wide">— {item.author}</p>
+                        </li>
+                    ))}
+                </ul>
             </div>
 
-            <div className="max-w-4xl mx-auto px-4 mt-12 text-center">
-                <p className="text-xl md:text-2xl font-serif font-bold text-navy-900 opacity-80 max-w-2xl mx-auto leading-tight">
-                    {content.closing}
-                </p>
+            <div className="max-w-3xl mx-auto px-4 mt-10 text-center space-y-6">
+                <button
+                    type="button"
+                    onClick={() => setPaused((p) => !p)}
+                    aria-pressed={paused}
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full border border-navy-100 bg-white text-sm font-semibold text-navy-800 hover:border-gold-500"
+                >
+                    {paused ? 'Reanudar' : 'Pausar'}
+                </button>
+                <p className="text-xl md:text-2xl font-serif font-bold text-navy-900 opacity-80 leading-tight">{content.closing}</p>
             </div>
         </section>
     );

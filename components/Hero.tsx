@@ -1,6 +1,6 @@
 
 import React from 'react';
-import HandsPreview from './HandsPreview';
+import RoutinePreview from './RoutinePreview';
 
 interface HeroProps {
   headline: string;
@@ -10,6 +10,7 @@ interface HeroProps {
 }
 
 // Hero skeleton: two columns (text + CTA + quick benefits | product visual).
+// Product visual = real guide cover as a book + phone with the real routine capture.
 // On mobile the product visual comes first, as in the reference layout.
 const quickBenefits = ['Rutina por perfil', 'Guía digital', 'Hábitos diarios', 'Materiales de apoyo', 'Decisiones Listas'];
 
@@ -22,9 +23,14 @@ const Hero: React.FC<HeroProps> = ({ headline, subheadline, ctaText }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-6 pb-12 lg:pt-20 lg:pb-24">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
-          <figure className="hero-hands order-1 lg:order-2 flex justify-center lg:justify-end m-0">
-            <div className="w-full max-w-[320px] sm:max-w-[420px] lg:max-w-none">
-              <HandsPreview />
+          <figure className="order-1 lg:order-2 flex justify-center lg:justify-end m-0">
+            <div className="hero-product w-full max-w-[300px] sm:max-w-[400px] lg:max-w-[480px]" role="img" aria-label="La guía Menopausia con Claridad y el webapp con tu rutina de mañana, tarde y noche.">
+              <div className="hero-book" aria-hidden="true">
+                <img src="/library/guia-cover.webp" width="835" height="1179" alt="" fetchPriority="high" decoding="async" />
+              </div>
+              <div className="hero-phone" aria-hidden="true">
+                <RoutinePreview animated priority />
+              </div>
             </div>
           </figure>
 

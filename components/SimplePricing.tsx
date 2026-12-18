@@ -8,6 +8,7 @@ interface SimplePricingContent {
     stack?: { title: string; text: string }[];
     anchor?: string;
     siSolo?: string[];
+    anchorPrice?: string;
     price: string;
     cta: string;
     details: string;
@@ -65,9 +66,16 @@ const SimplePricing: React.FC<SimplePricingProps> = ({ content }) => {
                         )}
 
                         <div className="border-t border-navy-100 pt-6 space-y-5">
-                            <p className="text-5xl md:text-6xl font-serif font-bold text-navy-900">
-                                <span className="text-lg md:text-xl font-sans font-semibold text-slate-500 mr-2">por</span>{content.price}
-                            </p>
+                            <div className="space-y-1">
+                                {content.anchorPrice && (
+                                    <p className="text-base md:text-lg text-slate-500">
+                                        De <s className="font-semibold text-slate-400">{content.anchorPrice}</s> por solo
+                                    </p>
+                                )}
+                                <p className="text-5xl md:text-6xl font-serif font-bold text-navy-900">
+                                    {!content.anchorPrice && <span className="text-lg md:text-xl font-sans font-semibold text-slate-500 mr-2">por</span>}{content.price}
+                                </p>
+                            </div>
                             <a
                                 href={content.checkoutUrl}
                                 target="_blank"
