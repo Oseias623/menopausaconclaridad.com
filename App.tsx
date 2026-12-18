@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { LandingPageContent } from './types';
 import Hero from './components/Hero';
+import RealTestimonials from './components/RealTestimonials';
 import ProblemSection from './components/ProblemSection';
 import IdentificationSection from './components/IdentificationSection';
 import ProductShowcase from './components/ProductShowcase';
@@ -17,6 +18,7 @@ import WrongPathSection from './components/WrongPathSection';
 import ComparisonSection from './components/ComparisonSection';
 import PreviewSection from './components/PreviewSection';
 import AudienceSection from './components/AudienceSection';
+import Footer from './components/Footer';
 import { withTrackingParams } from './services/tracking';
 
 const CHECKOUT_URL = withTrackingParams(
@@ -129,7 +131,28 @@ const INITIAL_CONTENT: LandingPageContent = {
       "La idea no es cambiar tu vida de un día para otro. Es hacer más fácil cuidarte cuando el cuerpo pide apoyo."
     ]
   },
-  realTestimonials: { title: "", subtitle: "", items: [], closing: "" },
+  realTestimonials: {
+    title: "Lo que dicen mujeres que ya usan el webapp",
+    subtitle: "Experiencias reales. Sin exageros. Sin promesas.",
+    items: [
+      { quote: "No me solucionó todo de un día para otro, pero hoy me siento mucho más organizada. Antes comía sin saber si me ayudaba o no.", author: "María, 49 años" },
+      { quote: "Lo que más me gustó es que no te exige perfección. Estoy cansada y esta guía entiende eso.", author: "Claudia, 52 años" },
+      { quote: "Me dio claridad. Y eso, en esta etapa, ya es muchísimo.", author: "Laura, 47 años" },
+      { quote: "No es milagro, pero es real. Hoy me siento menos perdida con mi alimentación.", author: "Patricia, 50 años" },
+      { quote: "Es simple, posible y sin presión. Justo lo que necesitaba.", author: "Ana, 46 años" },
+      { quote: "Me gustó que no promete cosas imposibles. Es una guía para mujeres reales.", author: "Verónica, 54 años" },
+      { quote: "Ahora sé qué comer y qué evitar. Antes era pura confusión.", author: "Isabel, 48 años" },
+      { quote: "Las recetas son fáciles y no me estresan. Incluso en días de poco ánimo, consigo hacerlas.", author: "Marta, 51 años" },
+      { quote: "Me sentí capaz. No perfecta, capaz.", author: "Daniela, 45 años" },
+      { quote: "Ingredientes normales, comida real. Eso hace toda la diferencia.", author: "Rosa, 56 años" },
+      { quote: "Me ayudó a organizar mis comidas sin drama.", author: "Silvia, 49 años" },
+      { quote: "Pensé que era solo otro ebook, pero me sorprendió por lo claro que es.", author: "Carmen, 53 años" },
+      { quote: "Voy despacio, pero me siento acompañada.", author: "Natalia, 48 años" },
+      { quote: "No me juzga. Eso ya me ganó.", author: "Teresa, 55 años" },
+      { quote: "Es como tener una guía tranquila en casa.", author: "Paula, 46 años" }
+    ],
+    closing: "Cada cuerpo es diferente. Pero tener orientación clara hace toda la diferencia."
+  },
   bonuses: {
     title: "Bonos exclusivos para complementar tu guía",
     items: [
@@ -171,6 +194,7 @@ const INITIAL_CONTENT: LandingPageContent = {
       "Si solo te ordenara la mañana, la tarde y la noche en tres momentos claros, ¿valdría US$ 19,90?",
       "Si solo te ayudara a sentarte a tu mesa sin convertir cada plato en una lista de prohibiciones, ¿valdría US$ 19,90?"
     ],
+    anchorPrice: "US$ 39,90",
     price: "US$ 19,90",
     cta: "Quiero dejar de improvisar",
     details: "Pago único · Acceso de por vida · Acceso digital inmediato · Garantía de 7 días",
@@ -282,6 +306,7 @@ const App: React.FC = () => {
       <CountdownTimer />
       <div className="h-10" />
       <main>
+        {/* 1. Hero: headline + CTA + visual real */}
         <Hero
           headline={content.headline}
           subheadline={content.subheadline}
@@ -289,58 +314,34 @@ const App: React.FC = () => {
           image={content.heroImage}
         />
 
-        <ProblemSection
-          content={content.problemStatement}
-        />
+        {/* Faixa de depoimentos (autorizados pelo dono em 2026-12-18) */}
+        <RealTestimonials content={content.realTestimonials} />
 
-        <IdentificationSection
-          content={content.identification}
-        />
-
+        {/* Apoio: problema, identificação e caminho errado */}
+        <ProblemSection content={content.problemStatement} />
+        <IdentificationSection content={content.identification} />
         <WrongPathSection />
 
-        <ProductShowcase
-          content={content.productShowcase}
-        />
-
+        {/* 2. Demonstração: mecanismo, por dentro e exemplo de rotina */}
+        <ProductShowcase content={content.productShowcase} />
         <PreviewSection />
+        <RoutineExample />
 
+        {/* 3. Conteúdo incluído: materiais + exemplo real do Banco */}
         <DeliverablesSection />
         <RecipeExample />
 
-        <RoutineExample />
-
+        {/* Apoio: comparação, objeções e para quem é */}
         <ComparisonSection />
-
         <ObjectionsSection />
+        <AudienceSection content={content.audience} />
 
-        <AudienceSection
-          content={content.audience}
-        />
-
-        <SimplePricing
-          content={content.simplePricing}
-        />
-
-        <GuaranteeSection
-          content={content.guarantee}
-        />
-
-        <FAQSection
-          content={content.faq}
-        />
-
-        {/* 
-        <section className="py-24 bg-[#0f1115] text-white relative border-y-4 border-amber-500">
-           ... (removed old quote section) ...
-        </section>
-        <Testimonials testimonials={content.testimonials} />
-        <Pricing pricing={content.pricing} />
-        <section className="py-16 bg-slate-50 text-center border-t border-slate-100">
-           ... (removed old trust badges, simple pricing component handles trust if needed or we can re-add) ...
-        </section>
-        */}
+        {/* 4. Oferta · 5. Garantia · 6. FAQ */}
+        <SimplePricing content={content.simplePricing} />
+        <GuaranteeSection content={content.guarantee} />
+        <FAQSection content={content.faq} />
       </main>
+      <Footer />
 
 
 

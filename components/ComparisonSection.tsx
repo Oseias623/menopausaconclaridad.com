@@ -9,7 +9,7 @@ const rows = [
 ];
 
 const ComparisonSection: React.FC = () => (
-  <section aria-labelledby="comparison-title" className="py-14 md:py-24 bg-white text-navy-900 border-t border-navy-100">
+  <section aria-labelledby="comparison-title" className="py-16 md:py-24 bg-white text-navy-900 border-t border-navy-100">
     <div className="max-w-5xl mx-auto px-4 sm:px-6">
       <p className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600 mb-4">La diferencia</p>
       <h2 id="comparison-title" className="text-3xl md:text-5xl font-serif font-bold leading-tight mb-10">

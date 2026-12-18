@@ -8,8 +8,8 @@ const paths = [
 ];
 
 const WrongPathSection: React.FC = () => (
-  <section aria-labelledby="wrong-path-title" className="py-14 md:py-24 bg-navy-50 text-navy-900 border-t border-navy-100">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section aria-labelledby="wrong-path-title" className="py-16 md:py-24 bg-navy-50 text-navy-900 border-t border-navy-100">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <p className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600 mb-4">Si ya lo intentaste</p>
       <h2 id="wrong-path-title" className="text-3xl md:text-5xl font-serif font-bold leading-tight mb-6">
         Lo que ya probaste no era el problema. Era el camino.

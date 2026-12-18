@@ -1,54 +1,33 @@
-/* Layout and interaction only. Colors/fonts use the existing LIVE utilities.
-   Unlike the reference, essential captions never fade, blur or depend on hover. */
-#materiales-incluidos .delivery-heading { max-width: 760px; }
-#materiales-incluidos .delivery-cards {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;
-  padding: 0; margin: 40px 0 0; list-style: none;
+/* "What you receive": layout only; colors/fonts come from the LIVE tokens. */
+#materiales-incluidos .deliver-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; height: 26px; padding: 0 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; letter-spacing: .08em;
 }
-#materiales-incluidos .delivery-card {
-  min-width: 0; overflow: hidden; position: relative;
-  display: flex; flex-direction: column;
-  outline-offset: 5px; cursor: default;
+#materiales-incluidos .deliver-feature-visual { min-height: 260px; }
+#materiales-incluidos .deliver-phone { width: min(100%, 230px); transform: translateY(12%); }
+@media (min-width: 1024px) { #materiales-incluidos .deliver-phone { width: 250px; transform: translateY(10%); } }
+
+/* Mini covers: real page, real cover, or photo with a title plate (PDF look). */
+#materiales-incluidos .deliver-cover {
+  position: relative; flex: 0 0 auto; width: 104px; aspect-ratio: 3 / 4; margin: 0;
+  border-radius: 10px; overflow: hidden; background: #ffffff;
+  box-shadow: 0 10px 22px #16221b26, 0 0 0 1px #16221b12;
 }
-#materiales-incluidos .delivery-card:focus-visible {
-  /* LIVE navy-900: focus contrasts with the unchanged white section. */
-  outline: 3px solid #143d2c;
+@media (min-width: 640px) { #materiales-incluidos .deliver-cover { width: 128px; } }
+#materiales-incluidos .deliver-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+#materiales-incluidos .deliver-cover-cover img { object-fit: contain; background: #f2fcf5; }
+#materiales-incluidos .deliver-cover-plate::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #14362800 35%, #143d2ce6 100%);
 }
-#materiales-incluidos .delivery-card-image {
-  height: 330px; overflow: hidden;
-  /* LIVE navy-50, also used by the preceding ProductShowcase. */
-  background: #f2fcf5;
+#materiales-incluidos .deliver-cover-plate figcaption {
+  position: absolute; left: 8px; right: 8px; bottom: 8px;
+  color: #fff; font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 11px; line-height: 1.25; text-shadow: 0 1px 2px #00000080;
 }
-#materiales-incluidos .delivery-card-image img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center top;
-  transition: transform 240ms ease, filter 240ms ease;
-}
-#materiales-incluidos .delivery-card-cover img { object-fit: contain; }
-#materiales-incluidos .delivery-card-caption {
-  padding: 22px 20px 24px; flex: 1;
-}
-#materiales-incluidos .delivery-card-caption h3 {
-  font-size: 24px; line-height: 1.25; margin: 0 0 10px;
-}
-#materiales-incluidos .delivery-card-caption p {
-  font-size: 16px; line-height: 1.65; font-weight: 500; margin: 0;
-}
-#materiales-incluidos .delivery-cards:has(.delivery-card:focus-visible) .delivery-card:not(:focus-visible) .delivery-card-image img { filter: brightness(.88); }
-#materiales-incluidos .delivery-card:focus-visible .delivery-card-image:not(.delivery-card-cover) img { transform: scale(1.025); }
-@media (hover: hover) and (pointer: fine) {
-  #materiales-incluidos .delivery-cards:has(.delivery-card:hover) .delivery-card:not(:hover):not(:focus-visible) .delivery-card-image img { filter: brightness(.88); }
-  #materiales-incluidos .delivery-card:hover .delivery-card-image:not(.delivery-card-cover) img { transform: scale(1.025); }
-}
-@media (min-width: 640px) {
-  #materiales-incluidos .delivery-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  #materiales-incluidos .delivery-card-image { height: 300px; }
-}
-@media (min-width: 1200px) {
-  #materiales-incluidos .delivery-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  #materiales-incluidos .delivery-card-image { height: 308px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #materiales-incluidos .delivery-card-image img { transition: none; }
-  #materiales-incluidos .delivery-card:hover .delivery-card-image img,
-  #materiales-incluidos .delivery-card:focus-visible .delivery-card-image img { transform: none; }
+@media (min-width: 640px) { #materiales-incluidos .deliver-cover-plate figcaption { font-size: 13px; left: 10px; right: 10px; bottom: 10px; } }
+#materiales-incluidos .deliver-cover-plate::after {
+  content: 'PDF'; position: absolute; top: 8px; left: 8px; padding: 2px 6px; border-radius: 4px;
+  background: #d97706; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .12em;
 }
