@@ -1,5 +1,7 @@
 # Pendencias de implementacao - LP Menopausia Con Claridad
 
+> HISTÓRICO: este documento contém orientações e pendências antigas, não verificadas como atuais. Para a mudança de esqueleto solicitada por Oseias, leia [BRIEF-REESTRUTURACAO-LP.md](BRIEF-REESTRUTURACAO-LP.md). Não substituir a copy atual nem executar pendências de app/backend com base nesta nota.
+
 ## Objetivo da proxima rodada
 
 Reposicionar a LP para vender o produto como um webapp com criador de rotina personalizada para menopausia, com guia digital e materiais praticos como apoio. A pagina nao deve parecer uma venda de PDF/guia comum.
