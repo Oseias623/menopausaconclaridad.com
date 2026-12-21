@@ -23,51 +23,65 @@ const CHECKOUT_URL = withTrackingParams(
   'https://pay.hotmart.com/A103597268E?checkoutMode=10'
 );
 
+// Prova social: preencher SOMENTE com o número real de compradoras (relatório da Hotmart).
+// Vazio = a linha não aparece na página. Não usar número estimado.
+const BUYERS_COUNT = '';
+const BUYERS_PROOF = BUYERS_COUNT ? `${BUYERS_COUNT} mujeres ya compraron su acceso` : '';
+
 const INITIAL_CONTENT: LandingPageContent = {
   businessName: "Cuidado e Clareza",
-  headline: "Cuando la ropa aprieta y ya no sabes qué comer, empieza con claridad.",
-  subheadline: "Deja de llegar a la cena con tantos consejos y ninguna decisión. Con Decisiones Listas, tu rutina de mañana, tarde y noche y tus recetas quedan organizadas según tu perfil, sin culpa.",
+  headline: "En la menopausia, la barriga hinchada no es falta de voluntad. Es falta de un plan para esta etapa.",
+  subheadline: "Responde un cuestionario corto y recibe tu rutina antiinflamatoria de 7, 15 o 30 días según tu perfil: qué comer, a qué hora y qué hacer en la mañana, la tarde y la noche. Sin dietas rígidas y sin dejar la comida de tu casa.",
   problemStatement: {
-    title: "El malestar ocupa espacio.",
-    subtitle: "Las dudas, también.",
-    text: "No es solo que la ropa apriete. Es llegar a la cocina con hambre, consejos guardados y ninguna idea clara sobre qué preparar.",
-    text2: "Buscas respuestas. Guardas consejos. Pero llega la hora de comer y vuelve la misma pregunta: “¿Por dónde empiezo hoy?”",
-    highlight: "Lo que buscas es saber qué llevar a la práctica hoy.",
-    closing: "Quieres sentarte a comer sin convertir cada plato en otra preocupación. Para empezar, necesitas una receta que puedas elegir por gusto, tiempo y tolerancia, y un hábito que quepa en tu día.",
-    cta: "Quiero dejar de improvisar",
-    checkoutUrl: CHECKOUT_URL
+    "title": "No es falta de voluntad.",
+    "subtitle": "Tu cuerpo cambió las reglas.",
+    "text": "Hago lo mismo de siempre, pero ya no funciona.",
+    "text2": "En la perimenopausia y la menopausia bajan los estrógenos. Muchas mujeres notan que la digestión se vuelve más lenta, que el sueño se corta y que la barriga se hincha con comidas que antes caían bien. Comer menos o quitar alimentos al azar no ordena nada de eso.",
+    "highlight": "Lo que sí puedes cambiar es el orden de tu día: qué va al plato, a qué hora y qué haces por la mañana, la tarde y la noche.",
+    "closing": "Eso es lo que organiza Menopausia con Claridad: una rutina antiinflamatoria armada según tu perfil, con un paso claro para cada momento del día.",
+    "cta": "Quiero mi rutina antiinflamatoria",
+    "checkoutUrl": CHECKOUT_URL
   },
   identification: {
-    title: "ESTO ES PARA TI SI HOY:",
-    items: [
-      "Quieres saber qué comer sin vivir a dieta",
-      "Te sientes confundida con tantos consejos sobre menopausia",
-      "Buscas una forma simple de organizar tus comidas",
-      "Prefieres pasos posibles en vez de reglas extremas",
-      "Quieres cuidarte mejor, pero sin presión por hacerlo perfecto"
+    "title": "¿TE PASA ESTO?",
+    "items": [
+      "Amaneces ligera y por la tarde el pantalón ya te aprieta",
+      "Comes lo mismo que antes y te sientes más hinchada que nunca",
+      "Empiezas el lunes con ganas y el miércoles ya no sabes qué preparar",
+      "Duermes mal y al día siguiente todo se te antoja",
+      "Tienes decenas de consejos guardados y ninguno te dice por dónde empezar hoy"
     ],
-    cta: "No necesitas cambiar toda tu vida de un día para otro.\nNecesitas un primer paso claro y posible."
+    "cta": "Si te reconociste en dos o más, no es falta de voluntad.\nTu cuerpo cambió, y tu rutina también puede cambiar."
   },
   productShowcase: {
-    eyebrow: "EL MECANISMO",
-    title: "Decisiones Listas: tu día en 3 momentos, sin culpa.",
-    description: "No te faltan consejos. Te faltan decisiones tomadas antes de que llegue el hambre, el cansancio o la noche. Por eso Menopausia con Claridad organiza tu cuidado en tres momentos —mañana, tarde y noche— y te deja la decisión de cada uno lista para consultar, según tu perfil.",
-    moments: [
-      { title: "Mañana — empezar sin improvisar", text: "Tu rutina te muestra el primer paso del día y el Banco de Recetas te ayuda a elegir qué preparar por gusto, tiempo y tolerancia." },
-      { title: "Tarde — no llegar vacía a la cena", text: "Un paso posible en la tarde para que la pregunta de las 19h no te encuentre sin plan." },
-      { title: "Noche — cerrar el día con orden", text: "Actividades de noche organizadas en tu rutina y materiales de descanso para revisar tus horarios con calma." }
+    "eyebrow": "CÓMO FUNCIONA",
+    "title": "Tu rutina antiinflamatoria, armada según tu perfil.",
+    "description": "No recibes un PDF para leer algún día. Respondes un cuestionario de hábitos, el programa identifica tu perfil —Desinflamación, Sincronización o Vitalidad— y arma tu rutina con un paso para cada momento del día. Las decisiones ya vienen listas.",
+    "moments": [
+      {
+        "title": "Mañana — empezar sin improvisar",
+        "text": "El primer paso del día y una receta del Banco para elegir por gusto, tiempo y tolerancia."
+      },
+      {
+        "title": "Tarde — llegar a la cena con plan",
+        "text": "Un paso posible en la tarde, la hora en que más aprietan el cansancio y el antojo."
+      },
+      {
+        "title": "Noche — cerrar el día con orden",
+        "text": "Actividades de noche y materiales de descanso para cuidar tu sueño desde la tarde."
+      }
     ],
-    steps: [
+    "steps": [
       "Respondes el cuestionario de hábitos.",
-      "Recibes tu rutina de mañana, tarde y noche según tu perfil.",
-      "Eliges una receta del Banco y un paso del día. Empiezas por ahí, sin cambiarlo todo de una vez."
+      "Eliges cuánto dura tu rutina: 7, 15 o 30 días.",
+      "Cada día consultas tus pasos de mañana, tarde y noche y los marcas al cumplirlos."
     ],
-    items: [
-      "Consulta tu rutina desde el celular, sin instalar nada.",
-      "Elige una receta del Banco por gusto y tiempo disponible; consulta sus ingredientes, preparación y las adaptaciones que incluya."
+    "items": [
+      "Lo abres desde el navegador de tu celular, sin instalar nada.",
+      "La rutina avanza por etapas: empieza por tus horarios de luz y descanso y va sumando alimentación y movimiento."
     ],
-    closing: "No es otra lista de prohibiciones. Es tu día ordenado en tres momentos, con la decisión lista antes de que la necesites. No sustituye una consulta médica: es una herramienta práctica para ayudarte a salir de la confusión y empezar con más claridad.",
-    image: "/app-mockup.webp"
+    "closing": "No es una dieta ni un tratamiento. Es tu día ordenado, con el paso de cada momento ya decidido. No sustituye una consulta médica.",
+    "image": "/app-mockup.webp"
   },
   whyItWorks: {
     title: "Porque en esta etapa, seguir haciendo lo mismo ya no alcanza",
@@ -153,28 +167,49 @@ const INITIAL_CONTENT: LandingPageContent = {
     closing: "Herramientas prácticas para tu día a día, incluidas en tu acceso."
   },
   simplePricing: {
-    eyebrow: "TODO EN UN SOLO ACCESO",
-    title: "Menos dudas frente al refrigerador. Más claridad para cuidarte cada día.",
-    subtitle: "Esto es lo que reúne Menopausia con Claridad en un solo acceso: del consejo a una decisión que puedes llevar a tu mesa y a tu día.",
-    stack: [
-      { title: "Tu rutina según tu perfil", text: "mañana, tarde y noche, a partir de tus respuestas al cuestionario. Decisiones Listas para consultar en cada momento del día." },
-      { title: "Banco de Recetas (84 páginas)", text: "ingredientes, preparación y opciones de adaptación en las recetas que las incluyen, para elegir por gusto, tiempo y tolerancia." },
-      { title: "La guía Menopausia con Claridad", text: "el mapa para entender qué cambió en esta etapa y ajustar tu rutina sin culpa." },
-      { title: "Los 7 Enemigos de la Menopausia", text: "los hábitos que suelen pesar más en esta etapa y cómo reconocerlos en tu día." },
-      { title: "Nutrientes Clave en la Menopausia", text: "qué nutrientes merecen atención ahora y dónde encontrarlos en comida de verdad." },
-      { title: "Reset del Ritmo Circadiano", text: "cómo ordenar tus horarios de luz, comida y descanso desde la tarde." },
-      { title: "Rutinas de Fuerza", text: "contenido de fuerza y movimiento para tu cuidado diario." }
+    "eyebrow": "TODO EN UN SOLO ACCESO",
+    "title": "Tu rutina antiinflamatoria y todo lo que la acompaña.",
+    "subtitle": "Un solo acceso, desde tu celular: la rutina según tu perfil y los materiales para llevarla a tu mesa y a tu día.",
+    "stack": [
+      {
+        "title": "Tu rutina de 7, 15 o 30 días según tu perfil",
+        "text": "pasos de mañana, tarde y noche a partir de tus respuestas al cuestionario, con seguimiento de lo que vas cumpliendo."
+      },
+      {
+        "title": "Banco de Recetas (84 páginas)",
+        "text": "recetas antiinflamatorias con ingredientes, preparación y opciones de adaptación en las recetas que las incluyen, para elegir por gusto, tiempo y tolerancia."
+      },
+      {
+        "title": "La guía Menopausia con Claridad",
+        "text": "qué cambió en esta etapa y cómo ajustar comida, sueño y energía sin culpa."
+      },
+      {
+        "title": "Los 7 Enemigos de la Menopausia",
+        "text": "los alimentos y hábitos que suelen pesar más en esta etapa y cómo reconocerlos en tu día."
+      },
+      {
+        "title": "Nutrientes Clave en la Menopausia",
+        "text": "qué nutrientes merecen atención ahora y dónde encontrarlos en comida de verdad."
+      },
+      {
+        "title": "Reset del Ritmo Circadiano",
+        "text": "cómo ordenar tus horarios de luz, comida y descanso desde la tarde."
+      },
+      {
+        "title": "Rutinas de Fuerza de 15 minutos",
+        "text": "ejercicios breves para hacer en casa, sin gimnasio."
+      }
     ],
-    anchor: "Todo esto en un solo acceso, desde el navegador de tu celular, sin instalar aplicaciones. Y sin suscripción: no es un pago que se renueva cada mes mientras decides. Es un pago único, y el acceso es de por vida, para volver a tus materiales cuando los necesites. Menos que una cena fuera de casa, una sola vez.",
-    siSolo: [
-      "Si solo te ahorrara la pregunta de las 19h —“¿qué preparo hoy?”—, ¿valdría US$ 19,90?",
-      "Si solo te ordenara la mañana, la tarde y la noche en tres momentos claros, ¿valdría US$ 19,90?",
-      "Si solo te ayudara a sentarte a tu mesa sin convertir cada plato en una lista de prohibiciones, ¿valdría US$ 19,90?"
+    "anchor": "Todo esto en un solo acceso, desde el navegador de tu celular, sin instalar aplicaciones. Sin suscripción: un pago único y acceso de por vida, para volver a tu rutina y a tus materiales cuando los necesites. Menos que una cena fuera de casa, una sola vez.",
+    "siSolo": [
+      "Si solo te dijera qué preparar hoy sin prohibirte la comida de tu casa, ¿valdría US$ 19,90?",
+      "Si solo te ordenara la mañana, la tarde y la noche durante los próximos 30 días, ¿valdría US$ 19,90?",
+      "Si solo te diera un lugar por dónde empezar mañana, ¿valdría US$ 19,90?"
     ],
-    price: "US$ 19,90",
-    cta: "Quiero dejar de improvisar",
-    details: "Pago único · Acceso de por vida · Acceso digital inmediato · Garantía de 7 días",
-    checkoutUrl: CHECKOUT_URL
+    "price": "US$ 19,90",
+    "cta": "Quiero mi rutina antiinflamatoria",
+    "details": "Pago único · Acceso de por vida · Acceso digital inmediato · Garantía de 7 días",
+    "checkoutUrl": CHECKOUT_URL
   },
   guarantee: {
     title: "Garantía de 7 días con Hotmart",
@@ -187,18 +222,18 @@ const INITIAL_CONTENT: LandingPageContent = {
     ]
   },
   audience: {
-    forYou: {
-      title: "Es para ti si:",
-      items: [
-        "Quieres saber qué comer sin vivir a dieta ni prohibirte la mesa familiar",
-        "Llegas a las 19h con hambre, consejos guardados y ninguna decisión",
-        "Prefieres pasos posibles y decisiones listas en vez de reglas extremas",
-        "Buscas organizar mañana, tarde y noche según tu perfil, sin culpa"
+    "forYou": {
+      "title": "Es para ti si:",
+      "items": [
+        "Te sientes hinchada o pesada y quieres ordenar lo que comes sin vivir a dieta",
+        "Buscas un plan con principio y fin: 7, 15 o 30 días",
+        "Prefieres pasos posibles en vez de reglas extremas",
+        "Quieres seguir comiendo en la mesa de tu familia"
       ]
     },
-    notForYou: {
-      title: "No es para ti si:",
-      items: [
+    "notForYou": {
+      "title": "No es para ti si:",
+      "items": [
         "Buscas una cura, un tratamiento o resultados garantizados",
         "Esperas bajar de peso o eliminar síntomas en un plazo prometido",
         "Quieres un plan médico individual o reemplazar a tu profesional de salud",
@@ -207,51 +242,55 @@ const INITIAL_CONTENT: LandingPageContent = {
     }
   },
   faq: {
-    items: [
+    "items": [
       {
-            "question": "¿Qué estoy comprando?",
-            "answer": "Acceso al programa digital Menopausia con Claridad: una rutina educativa según tu perfil, una guía de alimentación y contenidos de movimiento, nutrientes y descanso. Todo lo incluido está detallado en esta página."
+        "question": "¿Qué estoy comprando?",
+        "answer": "Acceso al programa digital Menopausia con Claridad: una rutina antiinflamatoria educativa según tu perfil, el Banco de Recetas, la guía y contenidos de nutrientes, descanso y fuerza. Todo lo incluido está detallado en esta página."
       },
       {
-            "question": "¿Necesito instalar una aplicación?",
-            "answer": "No. El programa se abre desde el navegador de tu celular. Puedes consultar tu rutina y tus materiales desde tu acceso digital."
+        "question": "¿Cuánto dura la rutina?",
+        "answer": "Tú eliges al empezar: 7, 15 o 30 días. Cada día tiene sus pasos de mañana, tarde y noche, y puedes marcar lo que vas cumpliendo."
       },
       {
-            "question": "¿Cómo se adapta la rutina a mi perfil?",
-            "answer": "Tus respuestas al cuestionario orientan el perfil y puedes elegir la duración de la rutina. A partir de eso, consultas pasos educativos organizados para el día. No es un diagnóstico ni un plan médico individual."
+        "question": "¿Me va a quitar la hinchazón?",
+        "answer": "El programa te da recetas y una secuencia educativa de hábitos pensada para esta etapa. No trata la hinchazón ni garantiza eliminarla, y no promete un plazo para cambios en síntomas o apariencia. Las molestias persistentes deben valorarse con un profesional de salud."
       },
       {
-            "question": "¿Por qué elegirlo si puedo encontrar recetas gratis?",
-            "answer": "Las recetas gratuitas pueden ser útiles. La diferencia aquí es cómo se acompañan: el Banco te da ingredientes y preparación; la guía explica cómo elegir por gusto, tiempo y tolerancia; y la rutina según tu perfil organiza actividades de mañana, tarde y noche. No necesitas leerlo todo para empezar por una comida y una actividad."
+        "question": "¿Cómo se adapta la rutina a mi perfil?",
+        "answer": "Tus respuestas al cuestionario orientan el perfil (Desinflamación, Sincronización o Vitalidad) y a partir de eso consultas pasos organizados para el día. No es un diagnóstico ni un plan médico individual."
       },
       {
-            "question": "¿Sirve si estoy empezando a notar cambios?",
-            "answer": "El contenido también está dirigido a mujeres que empiezan a notar cambios en esta etapa y buscan organizar sus cuidados con más claridad."
+        "question": "¿Tengo que dejar las tortillas, el pan o la comida de mi casa?",
+        "answer": "No. Las recetas del Banco usan ingredientes de todos los días y varias incluyen opciones de adaptación, para ajustar el plato que ya conoces en vez de renunciar a él."
       },
       {
-            "question": "¿Cómo me ayuda si me preocupa la hinchazón?",
-            "answer": "Si ese malestar te ha llevado a preguntarte qué comer o por dónde empezar, el programa te ofrece recetas para elegir comidas y una secuencia educativa de hábitos para el día. No trata la hinchazón ni garantiza eliminarla. Las molestias persistentes y las necesidades individuales deben valorarse con un profesional de salud."
+        "question": "¿Necesito instalar una aplicación?",
+        "answer": "No. El programa se abre desde el navegador de tu celular. Consultas tu rutina y tus materiales desde tu acceso digital."
       },
       {
-            "question": "¿Qué puedo empezar a hacer después de acceder?",
-            "answer": "Puedes responder el cuestionario, conocer tu rutina y elegir una receta del Banco. Empieza por una comida y una actividad del día. Comenzar a usar el programa es distinto de obtener un resultado de salud. No se garantiza un plazo para cambios en síntomas o apariencia."
+        "question": "¿Por qué elegirlo si puedo encontrar recetas gratis?",
+        "answer": "Las recetas gratuitas pueden ser útiles. La diferencia aquí es el orden: una rutina según tu perfil que organiza mañana, tarde y noche, y un Banco de Recetas que acompaña esa rutina. No necesitas leerlo todo para empezar por una comida y una actividad."
       },
       {
-            "question": "¿El pago es mensual? ¿Hay productos adicionales?",
-            "answer": "El precio es US$ 19,90 en un único pago, con acceso de por vida y sin suscripción. Los productos adicionales que se ofrezcan por separado en el checkout son opcionales y tienen su propio precio; no forman parte de esta oferta."
+        "question": "¿Sirve si apenas estoy empezando a notar cambios?",
+        "answer": "Sí. El contenido también está dirigido a mujeres en perimenopausia que empiezan a notar cambios y quieren organizar sus cuidados con más claridad."
       },
       {
-            "question": "¿Cómo funciona la garantía?",
-            "answer": "Tienes 7 días para conocer el programa y solicitar la devolución conforme a las condiciones de compra de Hotmart."
+        "question": "¿El pago es mensual? ¿Hay productos adicionales?",
+        "answer": "El precio es US$ 19,90 en un único pago, con acceso de por vida y sin suscripción. Los productos adicionales que se ofrezcan por separado en el checkout son opcionales y tienen su propio precio; no forman parte de esta oferta."
       },
       {
-            "question": "¿Esto reemplaza una consulta médica?",
-            "answer": "No. Es contenido educativo sobre alimentación y organización diaria. Si tienes síntomas intensos, condiciones de salud o usas medicación, consulta a tu médica o nutricionista."
+        "question": "¿Cómo funciona la garantía?",
+        "answer": "Tienes 7 días para conocer el programa y solicitar la devolución conforme a las condiciones de compra de Hotmart."
+      },
+      {
+        "question": "¿Esto reemplaza una consulta médica?",
+        "answer": "No. Es contenido educativo sobre alimentación y organización diaria. Si tienes síntomas intensos, condiciones de salud o usas medicación, consulta a tu médica o nutricionista."
       }
-],
-    closing: "Que la próxima vez que abras el refrigerador, sepas por dónde empezar. Conoce tu rutina y encuentra un primer paso para integrar alimentación, descanso y movimiento en tu día.",
-    cta: "Quiero dejar de improvisar",
-    checkoutUrl: CHECKOUT_URL
+    ],
+    "closing": "Que mañana, cuando el pantalón empiece a apretar, ya sepas qué paso sigue. Responde el cuestionario y empieza por una comida y una actividad.",
+    "cta": "Quiero mi rutina antiinflamatoria",
+    "checkoutUrl": CHECKOUT_URL
   },
   heroImage: "/app-rutina-real.webp",
   features: [
@@ -261,7 +300,8 @@ const INITIAL_CONTENT: LandingPageContent = {
   ],
   pricing: [],
   testimonials: [],
-  ctaText: "Quiero dejar de improvisar"
+  ctaText: "Quiero mi rutina antiinflamatoria"
+
 };
 
 const App: React.FC = () => {
@@ -287,36 +327,22 @@ const App: React.FC = () => {
           subheadline={content.subheadline}
           ctaText={content.ctaText}
           image={content.heroImage}
-        />
-
-        <ProblemSection
-          content={content.problemStatement}
+          proof={BUYERS_PROOF}
         />
 
         <IdentificationSection
           content={content.identification}
         />
 
-        <WrongPathSection />
+        <ProblemSection
+          content={content.problemStatement}
+        />
 
         <ProductShowcase
           content={content.productShowcase}
         />
 
-        <PreviewSection />
-
-        <DeliverablesSection />
-        <RecipeExample />
-
         <RoutineExample />
-
-        <ComparisonSection />
-
-        <ObjectionsSection />
-
-        <AudienceSection
-          content={content.audience}
-        />
 
         <SimplePricing
           content={content.simplePricing}
@@ -324,6 +350,21 @@ const App: React.FC = () => {
 
         <GuaranteeSection
           content={content.guarantee}
+        />
+
+        <WrongPathSection />
+
+        <PreviewSection />
+
+        <DeliverablesSection />
+        <RecipeExample />
+
+        <ComparisonSection />
+
+        <ObjectionsSection />
+
+        <AudienceSection
+          content={content.audience}
         />
 
         <FAQSection

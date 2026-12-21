@@ -2,9 +2,9 @@ import React from 'react';
 
 const paths = [
   ['La dieta que te prohíbe las tortillas y el pan', 'Puede durar unos días. No dura en tu mesa, con tu familia, en tu vida real.'],
-  ['Los consejos guardados en el celular', 'Tienes decenas. Pero ninguno decide por ti a las 19h, con hambre y cansancio.'],
-  ['Comer cada vez menos', 'Cuidarte en esta etapa no se resume a quitar y quitar. Necesitas saber qué preparar, no solo qué evitar.'],
-  ['El producto de moda del momento', 'Puede prometer mucho, pero no organiza tu cena, tu tarde ni tu noche.'],
+  ['Los consejos guardados en el celular', 'Tienes decenas. Ninguno te dice qué hacer hoy, a tu hora, con lo que hay en tu cocina.'],
+  ['Comer cada vez menos', 'Aguantas hambre unos días y te sientes igual de pesada. Cuidarte en esta etapa no se resume a quitar y quitar: necesitas saber qué preparar, no solo qué evitar.'],
+  ['El producto de moda del momento', 'Puede prometer mucho, pero no organiza tu desayuno, tu tarde ni tu noche.'],
 ];
 
 const WrongPathSection: React.FC = () => (
@@ -26,10 +26,10 @@ const WrongPathSection: React.FC = () => (
         ))}
       </div>
       <p className="text-lg text-slate-700 leading-relaxed max-w-3xl">
-        No te faltó voluntad. Te faltó un sistema que decidiera contigo, en tu día real: tu comida, tus horarios, tu mesa.
+        No te faltó voluntad. Te faltó una rutina pensada para esta etapa y para tu día real: tu comida, tus horarios, tu mesa.
       </p>
       <p className="text-lg font-serif italic font-medium text-navy-900 mt-4">
-        Eso es lo que hace Decisiones Listas: tu día en 3 momentos.
+        Eso es lo que recibes aquí: tu rutina antiinflamatoria según tu perfil.
       </p>
     </div>
   </section>
