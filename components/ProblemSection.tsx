@@ -79,7 +79,7 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ content }) => {
                 {content.closing}
               </p>
 
-              <p className="text-sm font-semibold text-navy-800">Tu rutina + guías · US$19,90 · Pago único</p>
+              <p className="text-sm font-semibold text-navy-800">Rutina de 7, 15 o 30 días + recetas + guías · US$19,90 · Pago único</p>
               <a
                 href={content.checkoutUrl || "#pricing"}
                 target={content.checkoutUrl ? "_blank" : "_self"}

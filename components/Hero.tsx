@@ -7,9 +7,10 @@ interface HeroProps {
   subheadline: string;
   ctaText: string;
   image: string;
+  proof?: string;
 }
 
-const Hero: React.FC<HeroProps> = ({ headline, subheadline, ctaText, image }) => {
+const Hero: React.FC<HeroProps> = ({ headline, subheadline, ctaText, image, proof }) => {
   return (
     <section className="relative bg-navy-900 pt-4 lg:pt-16 pb-0 overflow-hidden text-white border-b-4 border-gold-metallic">
       {/* Background Effects */}
@@ -37,7 +38,11 @@ const Hero: React.FC<HeroProps> = ({ headline, subheadline, ctaText, image }) =>
                 US$19,90 · Pago único · Acceso de por vida · Garantía de 7 días
               </p>
 
-              <p className="text-sm text-slate-300 max-w-lg">Alimentación, descanso y movimiento: responde el cuestionario y encuentra tus pasos del día.</p>
+              {proof && (
+                <p className="text-sm md:text-base text-gold-400 font-semibold">{proof}</p>
+              )}
+
+              <p className="text-sm text-slate-300 max-w-lg">Programa educativo de alimentación, descanso y movimiento. No sustituye a tu médica.</p>
             </div>
           </div>
 
@@ -51,9 +56,9 @@ const Hero: React.FC<HeroProps> = ({ headline, subheadline, ctaText, image }) =>
       <div className="relative z-10 bg-gradient-to-r from-gold-600 to-gold-400 py-3 transform rotate-1 scale-105 origin-left shadow-2xl mt-6 border-y border-white/20">
         <div className="flex space-x-8 overflow-hidden whitespace-nowrap opacity-90">
           <div className="animate-marquee flex space-x-8 text-navy-900 font-bold tracking-[0.2em] uppercase text-sm">
-            <span>Rutina por perfil</span> • <span>Guía digital</span> • <span>Hábitos diarios</span> • <span>Materiales de apoyo</span> • <span>Decisiones Listas</span> •
-            <span>Rutina por perfil</span> • <span>Guía digital</span> • <span>Hábitos diarios</span> • <span>Materiales de apoyo</span> • <span>Decisiones Listas</span> •
-            <span>Rutina por perfil</span> • <span>Guía digital</span> • <span>Hábitos diarios</span> • <span>Materiales de apoyo</span> • <span>Decisiones Listas</span> •
+            <span>Rutina por perfil</span> • <span>7, 15 o 30 días</span> • <span>Banco de Recetas</span> • <span>Fuerza en 15 minutos</span> • <span>Sin dietas rígidas</span> •
+            <span>Rutina por perfil</span> • <span>7, 15 o 30 días</span> • <span>Banco de Recetas</span> • <span>Fuerza en 15 minutos</span> • <span>Sin dietas rígidas</span> •
+            <span>Rutina por perfil</span> • <span>7, 15 o 30 días</span> • <span>Banco de Recetas</span> • <span>Fuerza en 15 minutos</span> • <span>Sin dietas rígidas</span> •
           </div>
         </div>
       </div>
